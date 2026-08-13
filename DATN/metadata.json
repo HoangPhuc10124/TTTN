@@ -1,0 +1,6 @@
+{
+  "name": "Hoàng Phúc Store",
+  "description": "Hệ thống phân phối giày bóng đá chính hãng Hoàng Phúc Store - Chuyên đinh TF sân cỏ nhân tạo, đinh FG sân cỏ tự nhiên từ Nike, Adidas, Puma, Mizuno, Kamito.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
