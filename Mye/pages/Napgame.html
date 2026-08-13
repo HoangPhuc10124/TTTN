@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nạp Game - MYE</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome (Icon kính lúp) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS Thuần -->
+    <link rel="stylesheet" href="../assets/css/Napgame.css">
+</head>
+<body>
+    <!-- HEADER SECTION -->
+    <header class="header-nav bg-white border-bottom sticky-top">
+        <div class="container d-flex justify-content-between align-items-center header-container">
+            <!-- Logo MYE -->
+            <a href="#" class="navbar-brand d-flex align-items-center">
+                <img src="../assets/images/logo.png" alt="MYE Logo" class="header-logo">
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="d-none d-md-flex align-items-center nav-menu">
+                <a href="#" class="nav-link-custom">Trang Chủ</a>
+                <a href="#" class="nav-link-custom">Trò Chơi</a>
+                <a href="#" class="nav-link-custom active">Nạp Game</a>
+                <a href="#" class="nav-link-custom">Tin Tức</a>
+                <a href="#" class="nav-link-custom">Hỗ Trợ</a>
+            </nav>
+
+            <!-- Nút Đăng Nhập -->
+            <a href="#" class="btn-login-img-wrap">
+                <span class="login-button-text">ĐĂNG NHẬP</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section text-white py-4">
+        <div class="container position-relative text-center">
+            <div class="hero-banner position-relative overflow-hidden rounded-4">
+                <img src="../assets/images/MyE_Coin/Hero-banner.png" alt="Hero Banner" class="img-fluid w-100">
+                <a href="#" class="btn btn-history position-absolute">Lịch sử giao dịch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT: DANH SÁCH GAME -->
+    <main class="container my-5">
+        <!-- Header danh sách & Ô tìm kiếm -->
+        <div class="main-header-wrap">
+            <h2 class="section-title">DANH SÁCH GAME</h2>
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Hào Khí Chiến Hồn">
+            </div>
+        </div>
+
+        <!-- Filter Tags -->
+        <div class="filter-tags">
+            <button class="btn btn-filter active">TẤT CẢ <span class="badge">60</span></button>
+            <button class="btn btn-filter">SIMULATION <span class="badge">4</span></button>
+            <button class="btn btn-filter">ACTION <span class="badge">11</span></button>
+            <button class="btn btn-filter">RPG <span class="badge">37</span></button>
+            <button class="btn btn-filter">SHOOTING <span class="badge">5</span></button>
+            <button class="btn btn-filter">RACING <span class="badge">1</span></button>
+        </div>
+
+        <!-- Game Grid (5 cột x 3 hàng) -->
+        <div class="row">
+            
+            <!-- HÀNG 1 -->
+            <div class="col">
+                <!-- ĐÃ CHÈN ĐOẠN 1 VÀO ĐÂY -->
+                <a href="MyeCoin.html?game=mye-coin" class="game-card text-decoration-none">
+                    <img src="../assets/images/MyE_Coin/coin_M.png" alt="MYE COIN">
+                    <p class="game-title text-warning">MYE COIN</p>
+                </a>
+            </div>
+            <div class="col">
+                <div class="game-card">
+                    <img src="../assets/images/Nap_Game/DS-game_nap/CARD(4).png" alt="Hào Khí Chiến Hồn">
+                    <p class="game-title">HÀO KHÍ CHIẾN HỒN</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="game-card">
+                    <img src="../assets/images/Nap_Game/DS-game_nap/CARD(1).png" alt="Hào Khí Du Hiệp">
+                    <p class="game-title">HÀO KHÍ DU HIỆP</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="game-card">
+                    <img src="../assets/images/Nap_Game/DS-game_nap/CARD(2).png" alt="Boom tank">
+                    <p class="game-title">BOOM TANK</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="game-card">
+                    <img src="../assets/images/Nap_Game/DS-game_nap/CARD(3).png" alt="Chân Vương">
+                    <p class="game-title">CHÂN VƯƠNG</p>
+                </div>
+            </div>
+
+            <!-- HÀNG 2 -->
+            <div class="col">
+                <div class="game-card">
+                   <img src="../assets/images/Nap_Game/DS-game_nap/CARD(2).png" alt="Boom tank">
+                    <p class="game-title">BOOM TANK</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="game-card">
+                   <img src="../assets/images/Nap_Game/DS-game_nap/CARD(4).png" alt="Hào Khí Chiến Hồn">
+                    <p class="game-title">HÀO KHÍ CHIẾN HỒN</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="game-card">
+                   <img src="../assets/images/Nap_Game/DS-game_nap/CARD(1).png" alt="Hào Khí Du Hiệp">
+                    <p class="game-title">HÀO KHÍ DU HIỆP</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="game-card">
+                   <img src="../assets/images/Nap_Game/DS-game_nap/CARD(2).png" alt="Boom tank">
+                    <p class="game-title">BOOM TANK</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="game-card">
+                    <img src="../assets/images/Nap_Game/DS-game_nap/CARD(3).png" alt="Chân Vương">
+                    <p class="game-title">CHÂN VƯƠNG</p>
+                </div>
+            </div>
+
+            <!-- HÀNG 3 -->
+            <div class="col">
+                <div class="game-card">
+                    <img src="../assets/images/Nap_Game/DS-game_nap/CARD(2).png" alt="Boom tank">
+                    <p class="game-title">BOOM TANK</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="game-card">
+                     <img src="../assets/images/Nap_Game/DS-game_nap/CARD(4).png" alt="Hào Khí Chiến Hồn">
+                    <p class="game-title">HÀO KHÍ CHIẾN HỒN</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="game-card">
+                    <img src="../assets/images/Nap_Game/DS-game_nap/CARD(1).png" alt="Hào Khí Du Hiệp">
+                    <p class="game-title">HÀO KHÍ DU HIỆP</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="game-card">
+                    <img src="../assets/images/Nap_Game/DS-game_nap/CARD(3).png" alt="Boom Tank">
+                    <p class="game-title">BOOM TANK</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="game-card">
+                   <img src="../assets/images/Nap_Game/DS-game_nap/CARD(3).png" alt="Chân Vương">
+                    <p class="game-title">CHÂN VƯƠNG</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Pagination Dots -->
+        <div class="d-flex justify-content-center gap-2 mt-4">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer bg-light py-4 border-top text-center text-secondary fs-7">
+        <div class="container">
+            <div class="mb-2">
+                <img src="../assets/images/logo.png" alt="MyE Logo" style="height: 40px;">
+            </div>
+            <p class="mb-1">Email: hotro@mye.vn</p>
+            <p class="mb-1">Hotline: 0902 500 198</p>
+            <p class="fw-bold mb-1">CÔNG TY CỔ PHẦN MYE</p>
+            <p class="mb-1">Chịu trách nhiệm quản lý nội dung: Ông Lâm Trung Hiệp</p>
+            <p class="mb-1">Địa chỉ: 477/22 Âu Cơ, Phường Phú Trung, Quận Tân Phú, Thành phố Hồ Chí Minh, Việt Nam</p>
+            <p class="mb-1">Giấy phép G1 số: 58/GP-BTTTT, Ngày cấp: 14/07/2020, Nơi cấp: Bộ Thông tin và Truyền thông</p>
+            <p class="mb-1"><a href="#" class="text-decoration-none text-secondary">Điều khoản dịch vụ</a> | <a href="#" class="text-decoration-none text-secondary">Chính sách bảo mật</a></p>
+            <p class="mb-0">©Copyright © 2025 MYE. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/Napgame.js"></script>
+</body>
+</html>

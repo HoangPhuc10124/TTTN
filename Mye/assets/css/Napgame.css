@@ -1,0 +1,355 @@
+/* ==========================================
+   1. HEADER SECTION (Gom gọn tab menu)
+   ========================================== */
+.header-nav {
+    height: 80px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    display: flex;
+    align-items: center;
+}
+
+.header-container {
+    max-width: 1200px !important;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 15px !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo chuẩn tỉ lệ */
+.header-logo {
+    height: 120px !important;
+    width: 120px !important;
+    object-fit: contain;
+    display: block;
+}
+
+/* Nav Menu */
+.nav-menu {
+    width: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 38px !important;
+}
+
+.nav-link-custom {
+    color: #5C6280;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    position: relative;
+    padding: 8px 0;
+    white-space: nowrap;
+}
+
+.nav-link-custom:hover {
+    color: #F05A28;
+}
+
+.nav-link-custom.active {
+    color: #F05A28 !important;
+    font-weight: 600;
+}
+
+.nav-link-custom.active::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #F05A28;
+    border-radius: 3px 3px 0 0;
+}
+
+/* Nút Đăng nhập dạng ảnh */
+.btn-login-img-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('../images/Trang_Chu/button_dangnhap.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    height: 38px;
+    width: auto;
+    min-width: 130px;
+    padding: 0;
+    text-decoration: none;
+    transition: background-image 0.2s ease;
+    cursor: pointer;
+}
+
+.btn-login-img-wrap:hover {
+    background-image: url('../images/Trang_Chu/button_hover.png');
+}
+
+.login-button-text {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    pointer-events: none;
+}
+
+/* ==========================================
+   2. HERO BANNER SECTION
+   ========================================== */
+.hero-section {
+    background-color: #00002D;
+    padding: 30px 0;
+}
+
+.hero-banner {
+    max-width: 1200px; /* Cân đối đồng bộ với Main container */
+    height: 600px;
+    margin: 0 auto;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0px 2px 15px rgba(88, 190, 255, 0.40) !important;
+}
+
+.hero-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.btn-history {
+    bottom: 25px;
+    right: 120px;
+    border: 1px solid #2e71d0;
+    color: #fff;
+    background: rgba(3, 14, 38, 0.75);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    padding: 6px 18px;
+    text-decoration: none;
+}
+
+.btn-history:hover {
+    background: #1852a5;
+    color: #fff;
+}
+
+/* ==========================================
+   3. MAIN CONTAINER & TITLE / SEARCH
+   ========================================== */
+main {
+    max-width: 1200px !important;
+    margin: 0 auto;
+    padding: 40px 15px !important;
+}
+
+.main-header-wrap {
+    display: flex;
+    justify-content: space-between; /* Đẩy tiêu đề sang trái, ô tìm kiếm sang lề phải */
+    align-items: center;
+    margin-bottom: 24px;
+    width: 100%;
+}
+
+.section-title {
+    color: #12386a;
+    font-weight: 800;
+    font-size: 1.6rem;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+.search-box {
+    position: relative;
+}
+
+.search-box input {
+    width: 245px !important;
+    height: 48px !important;
+    border-radius: 8px !important;
+    border: 1px solid #e2e8f0;
+    font-size: 0.85rem;
+    padding-left: 38px !important;
+    background-color: #fafafa;
+}
+
+.search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 0.85rem;
+}
+
+/* ==========================================
+   4. FILTER BUTTONS (Thẳng hàng tuyệt đối với cột ảnh & ô tìm kiếm)
+   ========================================== */
+.filter-tags {
+    display: flex !important;
+    justify-content: space-between !important; /* Đẩy nút TẤT CẢ sát trái, RACING sát lề phải */
+    align-items: center;
+    width: 100% !important; /* Trải dài full khung main */
+    margin-bottom: 40px !important;
+    gap: 0 !important; /* Xóa gap cố định để justify-content tự tính khoảng cách đều */
+}
+
+.btn-filter {
+    flex: 1 !important; /* Giúp các ô tự dãn đều kích thước */
+    max-width: 180px; /* Bằng đúng chiều rộng của 1 cột game card bên dưới */
+    height: 48px !important;
+    background-color: #F5F5F5 !important;
+    color: #475569;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: 8px !important;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between; /* Đẩy chữ và con số (badge) ra 2 mép bên trong nút */
+    padding: 0 16px !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.btn-filter.active {
+    background-color: #ffffff !important;
+    color: #0f172a;
+    border-color: #cbd5e1;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.btn-filter .badge {
+    background-color: #e2e8f0;
+    color: #64748b;
+    border-radius: 12px;
+    padding: 3px 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.btn-filter.active .badge {
+    background-color: #f1f5f9;
+    color: #334155;
+}
+
+/* ==========================================
+   5. GAME CARD GRID (To ra và tăng khoảng cách)
+   ========================================== */
+.row {
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 32px 20px !important; /* Tăng khoảng cách giữa các card game */
+    margin: 0 !important;
+}
+
+.col {
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: none !important;
+}
+
+.game-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.game-card img {
+    width: 100%;
+    max-width: 180px; /* Tăng kích thước ảnh game từ 145px lên 180px */
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 22px !important; /* Bo góc mượt hơn cho ảnh to */
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: block;
+    margin: 0 auto !important;
+}
+
+.game-card:hover img {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+}
+
+.game-title {
+    font-size: 0.8rem;
+    color: #1e293b;
+    margin-top: 12px !important;
+    text-transform: uppercase;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 0 !important;
+}
+
+/* ==========================================
+   6. PAGINATION DOTS & FOOTER
+   ========================================== */
+.dot {
+    width: 8px;
+    height: 8px;
+    background-color: #cbd5e1;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.dot.active {
+    background-color: #F05A28;
+    width: 10px;
+    height: 10px;
+}
+
+footer {
+    background-color: #f8fafc !important;
+}
+
+.fs-7 {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+footer p {
+    line-height: 1.5;
+    margin-bottom: 4px;
+}
+
+/* ==========================================
+   7. RESPONSIVE
+   ========================================== */
+@media (max-width: 992px) {
+    .row {
+        grid-template-columns: repeat(4, 1fr) !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .row {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 20px 12px !important;
+    }
+    .game-card img {
+        max-width: 130px;
+    }
+}
+
+@media (max-width: 576px) {
+    .row {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+    .game-card img {
+        max-width: 110px;
+    }
+}
