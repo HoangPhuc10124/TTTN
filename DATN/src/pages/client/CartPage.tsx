@@ -10,7 +10,7 @@ export const CartPage: React.FC = () => {
 
   const navigate = useNavigate();
   const {
-    items,
+    stockReady, stockError, refreshCart, items,
     removeFromCart,
     updateQuantity,
     subtotal,
@@ -19,6 +19,7 @@ export const CartPage: React.FC = () => {
     removeCoupon
   } = useCart();
 
+  React.useEffect(() => { refreshCart(); }, [refreshCart]);
   const [couponCode, setCouponCode] = useState('');
   const [couponError, setCouponError] = useState('');
 
@@ -51,6 +52,7 @@ export const CartPage: React.FC = () => {
         </h1>
       </div>
 
+{stockError && <p role="alert" className="p-3 text-sm text-amber-600">{stockError} <button type="button" className="underline" onClick={refreshCart}>Thử lại</button></p>}
       {items.length === 0 ? (
         <div className={`py-20 text-center rounded-3xl border space-y-4 ${
           isDark ? 'bg-slate-900/40 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
@@ -99,7 +101,7 @@ export const CartPage: React.FC = () => {
                     }`}>
                       <button
                         onClick={() => updateQuantity(item.id, -1)}
-                        disabled={item.quantity <= 1}
+                        disabled={!stockReady || item.quantity <= 1}
                         className={`p-2 ${
                           item.quantity <= 1 ? 'opacity-30 cursor-not-allowed' :
                           isDark ? 'text-slate-400 hover:text-white' : 'text-slate-600 hover:text-slate-900'
@@ -110,12 +112,12 @@ export const CartPage: React.FC = () => {
                       <span className={`px-3 text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>{item.quantity}</span>
                       <button
                         onClick={() => updateQuantity(item.id, 1)}
-                        disabled={item.quantity >= (item.maxStock ?? 20)}
+                        disabled={!stockReady || item.quantity >= (item.maxStock ?? 0)}
                         className={`p-2 ${
-                          item.quantity >= (item.maxStock ?? 20) ? 'opacity-30 cursor-not-allowed' :
+                          item.quantity >= (item.maxStock ?? 0) ? 'opacity-30 cursor-not-allowed' :
                           isDark ? 'text-slate-400 hover:text-white' : 'text-slate-600 hover:text-slate-900'
                         }`}
-                        title={item.quantity >= (item.maxStock ?? 20) ? `Hết hàng tồn kho (Tối đa ${item.maxStock ?? 20})` : 'Tăng'}
+                        title={item.quantity >= (item.maxStock ?? 0) ? `Hết hàng tồn kho (Tối đa ${item.maxStock ?? 0})` : 'Tăng'}
                       >
                         <Plus size={14} />
                       </button>
@@ -198,7 +200,7 @@ export const CartPage: React.FC = () => {
             </div>
 
             <button
-              onClick={() => navigate('/checkout')}
+              disabled={!stockReady} onClick={() => navigate('/checkout')}
               className="w-full py-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs uppercase tracking-wider rounded-2xl transition-all shadow-lg flex items-center justify-center gap-2"
             >
               <span>Tiến Hành Thanh Toán Payment</span>

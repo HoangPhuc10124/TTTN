@@ -4,81 +4,55 @@ import { authenticateToken, requireAdmin } from '../middleware/authMiddleware';
 
 const router = Router();
 
-// GET /api/dashboard/stats (Admin Dashboard Statistics)
-router.get('/stats', authenticateToken, requireAdmin, (req, res) => {
+import { listDemoOrders } from './orderRoutes';
+
+router.get('/stats', authenticateToken, requireAdmin, async (req,res,next) => {
+ try {
   const db = initDBStore();
-
-  const totalProducts = db.products.length;
-  const totalCategories = db.categories.length;
-  const totalBrands = db.brands.length;
-  const totalOrders = db.orders.length;
-  const totalCustomers = db.users.filter(u => u.role === 'CUSTOMER').length;
-
-  // Calculate total revenue from paid or delivered orders
-  const revenue = db.orders.reduce((sum, order) => {
-    if (order.status !== 'CANCELLED') {
-      return sum + (order.totalAmount || 0);
+  const orders:any[] = [...db.orders.map(o=>({...o,items:db.orderItems.filter(i=>i.orderId===o.id)})), ...await listDemoOrders()];
+  orders.sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt));
+  const statuses = ['DELIVERED','PROCESSING','PENDING','CANCELLED','SHIPPED'];
+  const counts = statuses.map(k=>orders.filter(o=>o.status===k).length);
+  const monthly = Array.from({length:12},(_,i)=>({time:'Tháng '+(i+1),revenue:0,orders:0}));
+  const weekly = Array.from({length:7},(_,i)=>({time:i===6?'Chủ Nhật':'Thứ '+(i+2),revenue:0,orders:0}));
+  const vn = (t:number)=>new Date(t+7*3600000);
+  const now=vn(Date.now());
+  const monday=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()-(now.getUTCDay()+6)%7);
+  const sold=new Map<string,number>();
+  const brands=new Map<string,number>();
+  let revenue=0,paidCount=0,deliveredValue=0,pendingCollection=0;
+  const itemValues=new Map<string,number>();
+  for(const o of orders){
+    if(o.status!=='DELIVERED') continue;
+    const amount=Number(o.totalAmount)||0;
+    deliveredValue+=amount;
+    if(o.paymentStatus==='PENDING') pendingCollection++;
+    if(o.paymentStatus==='PAID'){
+    paidCount++;
+    revenue+=amount;
+    const t=vn(Date.parse(o.createdAt));
+    const day=Math.floor((t.getTime()-monday)/86400000);
+    for(const bucket of [weekly[day],t.getUTCFullYear()===now.getUTCFullYear()?monthly[t.getUTCMonth()]:null]){
+      if(bucket){bucket.orders++;bucket.revenue+=amount;}
     }
-    return sum;
-  }, 0);
-
-  const pendingOrders = db.orders.filter(o => o.status === 'PENDING').length;
-  const processingOrders = db.orders.filter(o => o.status === 'PROCESSING').length;
-  const deliveredOrders = db.orders.filter(o => o.status === 'DELIVERED').length;
-
-  // Revenue by Month data
-  const revenueByMonth = [
-    { month: 'T1', revenue: 145000000 },
-    { month: 'T2', revenue: 182000000 },
-    { month: 'T3', revenue: 210000000 },
-    { month: 'T4', revenue: 195000000 },
-    { month: 'T5', revenue: 240000000 },
-    { month: 'T6', revenue: 289000000 },
-    { month: 'T7', revenue: Math.max(revenue, 320000000) }
-  ];
-
-  // Top Products
-  const topProducts = db.products.slice(0, 5).map(p => {
-    const pImgs = db.productImages.filter(img => img.productId === p.id);
-    return {
-      id: p.id,
-      name: p.name,
-      price: p.salePrice || p.price,
-      sold: Math.floor(Math.random() * 50) + 20,
-      image: pImgs[0]?.url || 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&auto=format&fit=crop&q=80'
-    };
-  });
-
-  // Recent Orders
-  const recentOrders = [...db.orders]
-    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-    .slice(0, 5);
-
-  // Newest Customers
-  const newestCustomers = db.users
-    .filter(u => u.role === 'CUSTOMER')
-    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-    .slice(0, 5)
-    .map(({ password, ...u }) => u);
-
-  return res.json({
-    success: true,
-    stats: {
-      totalProducts,
-      totalCategories,
-      totalBrands,
-      totalOrders,
-      totalCustomers,
-      revenue,
-      pendingOrders,
-      processingOrders,
-      deliveredOrders
-    },
-    revenueByMonth,
-    topProducts,
-    recentOrders,
-    newestCustomers
-  });
+    }
+    for(const i of o.items){
+      itemValues.set(i.productId,(itemValues.get(i.productId)||0)+Number(i.quantity||0)*Number(i.price||0));
+      const q=Number(i.quantity)||0;
+      sold.set(i.productId,(sold.get(i.productId)||0)+q);
+      const p=db.products.find(x=>x.id===i.productId);
+      const name=db.brands.find(x=>x.id===p?.brandId)?.name||'Khác';
+      brands.set(name,(brands.get(name)||0)+q*Number(i.price||0));
+    }
+  }
+  const sum=[...brands.values()].reduce((a,b)=>a+b,0);
+  const brandShares=[...brands].map(([name,v])=>({name,value:sum?Math.round(1000*v/sum)/10:0}));
+  const topProducts=db.products.map(p=>({...p,itemValue:itemValues.get(p.id)||0,sold:sold.get(p.id)||0})).filter(p=>p.sold>0).sort((a,b)=>b.sold-a.sold).slice(0,5);
+  return res.json({success:true,stats:{totalProducts:db.products.length,totalBrands:db.brands.length,totalCategories:db.categories.length,
+    totalCustomers:db.users.filter(u=>u.role==='CUSTOMER').length,totalOrders:orders.length,revenue,
+    paidCount,deliveredValue,pendingCollection,deliveredOrders:counts[0],processingOrders:counts[1],pendingOrders:counts[2],counts},
+    recentOrders:orders.slice(0,5),topProducts,brandShares,revenueByMonth:monthly,weekly,
+    newestCustomers:db.users.filter(u=>u.role==='CUSTOMER').slice(-5).reverse().map(({id,name}:any)=>({id,name}))});
+ } catch(err){return next(err);}
 });
-
 export default router;

@@ -132,7 +132,7 @@ export const AdminOrders: React.FC = () => {
                     <p className="font-bold text-white uppercase">{item.productName}</p>
                     <p className="text-[10px] text-slate-400">Size {item.size} x {item.quantity}</p>
                   </div>
-                  <span className="font-bold text-emerald-400">{item.productPrice.toLocaleString('vi-VN')} đ</span>
+                 <span className="font-bold text-emerald-400">{item.price.toLocaleString('vi-VN')} đ</span>
                 </div>
               ))}
             </div>

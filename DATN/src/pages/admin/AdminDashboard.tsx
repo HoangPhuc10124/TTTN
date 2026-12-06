@@ -11,42 +11,6 @@ import {
 import { api } from '../../services/api';
 
 // Sample data for different time filters if back-end data is partial
-const monthlyRevenueData = [
-  { time: 'Tháng 1', revenue: 145000000, orders: 42, avgOrder: 3450000 },
-  { time: 'Tháng 2', revenue: 182000000, orders: 55, avgOrder: 3300000 },
-  { time: 'Tháng 3', revenue: 210000000, orders: 63, avgOrder: 3330000 },
-  { time: 'Tháng 4', revenue: 195000000, orders: 58, avgOrder: 3360000 },
-  { time: 'Tháng 5', revenue: 240000000, orders: 71, avgOrder: 3380000 },
-  { time: 'Tháng 6', revenue: 289000000, orders: 84, avgOrder: 3440000 },
-  { time: 'Tháng 7', revenue: 320000000, orders: 95, avgOrder: 3360000 },
-  { time: 'Tháng 8', revenue: 355000000, orders: 104, avgOrder: 3410000 },
-];
-
-const weeklyRevenueData = [
-  { time: 'Thứ 2', revenue: 18500000, orders: 6 },
-  { time: 'Thứ 3', revenue: 24200000, orders: 8 },
-  { time: 'Thứ 4', revenue: 21000000, orders: 7 },
-  { time: 'Thứ 5', revenue: 31500000, orders: 11 },
-  { time: 'Thứ 6', revenue: 42000000, orders: 15 },
-  { time: 'Thứ 7', revenue: 58000000, orders: 20 },
-  { time: 'Chủ Nhật', revenue: 52500000, orders: 18 },
-];
-
-const brandDistribution = [
-  { name: 'Nike', value: 45, color: '#10b981' },
-  { name: 'Adidas', value: 30, color: '#3b82f6' },
-  { name: 'Puma', value: 12, color: '#a855f7' },
-  { name: 'Mizuno', value: 8, color: '#f59e0b' },
-  { name: 'Kamito', value: 5, color: '#ef4444' },
-];
-
-const orderStatusData = [
-  { name: 'Đã Giao', count: 18, color: '#10b981' },
-  { name: 'Đang Xử Lý', count: 6, color: '#3b82f6' },
-  { name: 'Chờ Xác Nhận', count: 4, color: '#f59e0b' },
-  { name: 'Đã Hủy', count: 2, color: '#ef4444' },
-];
-
 export const AdminDashboard: React.FC = () => {
   const [dashboardData, setDashboardData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
@@ -80,18 +44,19 @@ export const AdminDashboard: React.FC = () => {
   const recentOrders = dashboardData?.recentOrders || [];
   const topProducts = dashboardData?.topProducts || [];
 
-  const totalRevenue = stats?.revenue ? Math.max(stats.revenue, 247700000) : 247700000;
-
-  const activeChartData = chartPeriod === 'week' ? weeklyRevenueData : monthlyRevenueData;
+  if (!stats?.counts) return <p>Không tải được thống kê. Vui lòng tải lại trang.</p>;
+  const totalRevenue = stats.revenue;
+  const activeChartData = chartPeriod === 'week' ? dashboardData.weekly : dashboardData.revenueByMonth;
+  const colors=['#10b981','#3b82f6','#f59e0b','#ef4444','#a855f7'];
+  const brandDistribution = dashboardData.brandShares.map((b:any,i:number)=>({...b,color:colors[i%5]}));
+  const orderStatusData=['Đã giao','Đang xử lý','Chờ xác nhận','Đã hủy','Đang giao'].map((name,i)=>({name,count:stats.counts[i],color:colors[i]}));
 
   const formatVND = (val: number) => {
     return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(val);
   };
 
   const formatShortVND = (val: number) => {
-    if (val >= 1000000000) return `${(val / 1000000000).toFixed(1)} Tỷ`;
-    if (val >= 1000000) return `${(val / 1000000).toFixed(0)} Triệu`;
-    return `${val.toLocaleString('vi-VN')} đ`;
+    return val.toLocaleString('vi-VN');
   };
 
   return (
@@ -135,7 +100,7 @@ export const AdminDashboard: React.FC = () => {
         <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800/90 shadow-xl space-y-3 relative overflow-hidden group">
           <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-full blur-2xl group-hover:bg-emerald-500/10 transition-all"></div>
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">TỔNG DOANH THU</span>
+            <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">DOANH THU ĐÃ THU</span>
             <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
               <DollarSign size={20} />
             </div>
@@ -144,7 +109,7 @@ export const AdminDashboard: React.FC = () => {
             <h3 className="text-2xl font-black text-white font-mono tracking-tight">{formatVND(totalRevenue)}</h3>
             <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-medium mt-1">
               <TrendingUp size={14} />
-              <span>+18.5% so với tháng trước</span>
+              <span>{stats.paidCount} đơn đã giao và đã thu tiền</span>
             </div>
           </div>
         </div>
@@ -157,10 +122,10 @@ export const AdminDashboard: React.FC = () => {
             </div>
           </div>
           <div>
-            <h3 className="text-2xl font-black text-white font-mono tracking-tight">{stats?.totalOrders || 28} Đơn</h3>
+            <h3 className="text-2xl font-black text-white font-mono tracking-tight">{stats?.totalOrders} Đơn</h3>
             <div className="flex items-center gap-1.5 text-xs text-sky-400 font-medium mt-1">
               <CheckCircle2 size={14} />
-              <span>18 đơn đã hoàn tất</span>
+              <span>{stats.deliveredOrders} đã giao · {stats.pendingCollection} chờ thu tiền</span>
             </div>
           </div>
         </div>
@@ -173,10 +138,10 @@ export const AdminDashboard: React.FC = () => {
             </div>
           </div>
           <div>
-            <h3 className="text-2xl font-black text-white font-mono tracking-tight">{stats?.totalProducts || 12} Mẫu Giày</h3>
+            <h3 className="text-2xl font-black text-white font-mono tracking-tight">{stats?.totalProducts} Mẫu Giày</h3>
             <div className="flex items-center gap-1.5 text-xs text-purple-400 font-medium mt-1">
               <Package size={14} />
-              <span>5 Thương hiệu chính hãng</span>
+              <span>{stats.totalBrands} Thương hiệu chính hãng</span>
             </div>
           </div>
         </div>
@@ -189,7 +154,7 @@ export const AdminDashboard: React.FC = () => {
             </div>
           </div>
           <div>
-            <h3 className="text-2xl font-black text-white font-mono tracking-tight">{stats?.totalCustomers || 15} Thành Viên</h3>
+            <h3 className="text-2xl font-black text-white font-mono tracking-tight">{stats?.totalCustomers} Thành Viên</h3>
             <div className="flex items-center gap-1.5 text-xs text-amber-400 font-medium mt-1">
               <ArrowUpRight size={14} />
               <span>Khách hàng có tài khoản</span>
@@ -198,15 +163,17 @@ export const AdminDashboard: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Revenue Analytics Chart Section */}
+      <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4 text-sm text-slate-300">
+        Tổng giá trị {stats.deliveredOrders} đơn đã giao: <strong className="text-white">{formatVND(stats.deliveredValue)}</strong> · Toàn kỳ, gồm cả đơn chưa xác nhận thu tiền.
+      </div>
       <div className="p-6 sm:p-8 rounded-3xl bg-slate-900 border border-slate-800/90 shadow-2xl space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
           <div>
             <h2 className="text-base sm:text-lg font-black uppercase text-white font-mono flex items-center gap-2">
-              <BarChart3 className="text-emerald-400" size={20} /> BIỂU ĐỒ BIẾN ĐỘNG DOANH THU BÁN GIÀY
+              <BarChart3 className="text-emerald-400" size={20} /> DOANH THU ĐÃ THU (VNĐ)
             </h2>
             <p className="text-xs text-slate-400 mt-0.5">
-              Thống kê chi tiết doanh thu thực tế thu được theo thời gian chọn ({chartPeriod === 'week' ? 'Theo các ngày trong tuần' : 'Theo từng tháng trong năm'})
+              Đơn đã giao và đã thu tiền, theo ngày đặt ({chartPeriod === 'week' ? 'Theo các ngày trong tuần' : 'Theo từng tháng trong năm'})
             </p>
           </div>
 
@@ -248,7 +215,7 @@ export const AdminDashboard: React.FC = () => {
                   fontSize={11}
                   tickLine={false}
                   axisLine={false}
-                  tickFormatter={formatShortVND}
+                  width={110} tickFormatter={formatShortVND}
                 />
                 <Tooltip
                   content={({ active, payload, label }) => {
@@ -287,7 +254,7 @@ export const AdminDashboard: React.FC = () => {
                   fontSize={11}
                   tickLine={false}
                   axisLine={false}
-                  tickFormatter={formatShortVND}
+                  width={110} tickFormatter={formatShortVND}
                 />
                 <Tooltip
                   content={({ active, payload, label }) => {
@@ -320,9 +287,9 @@ export const AdminDashboard: React.FC = () => {
         {/* Brand Sales Distribution Pie Chart */}
         <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800/90 shadow-xl space-y-4">
           <h3 className="text-sm font-black uppercase text-white font-mono flex items-center gap-2 border-b border-slate-800 pb-3">
-            <PieIcon size={18} className="text-emerald-400" /> TỶ LỆ DOANH THU THEO HÃNG
+            <PieIcon size={18} className="text-emerald-400" /> GIÁ TRỊ HÀNG ĐÃ GIAO THEO HÃNG
           </h3>
-          <p className="text-[11px] text-slate-400">Tỷ trọng doanh số bán ra theo thương hiệu sản phẩm</p>
+          <p className="text-[11px] text-slate-400">Theo giá dòng hàng, chưa trừ voucher hoặc cộng phí giao hàng</p>
 
           <div className="h-[200px] w-full relative flex items-center justify-center">
             <ResponsiveContainer width="100%" height="100%">
@@ -347,7 +314,7 @@ export const AdminDashboard: React.FC = () => {
                       return (
                         <div className="bg-slate-950 border border-slate-800 p-2 rounded-xl text-xs">
                           <p className="font-bold text-white">{data.name}</p>
-                          <p className="text-emerald-400 font-bold">{data.value}% thị phần</p>
+                          <p className="text-emerald-400 font-bold">{data.value}% doanh số</p>
                         </div>
                       );
                     }
@@ -390,7 +357,7 @@ export const AdminDashboard: React.FC = () => {
                   <div
                     className="h-full rounded-full transition-all duration-500"
                     style={{
-                      width: `${(st.count / 30) * 100}%`,
+                      width: `${(st.count / Math.max(1, stats.totalOrders)) * 100}%`,
                       backgroundColor: st.color
                     }}
                   ></div>
@@ -401,7 +368,7 @@ export const AdminDashboard: React.FC = () => {
 
           <div className="p-3 bg-slate-950/90 rounded-2xl border border-slate-800 text-[11px] text-slate-400 flex items-center gap-2 mt-4">
             <AlertCircle size={16} className="text-amber-400 shrink-0" />
-            <span>Có 4 đơn hàng đang chờ xác nhận cần được duyệt trong hôm nay.</span>
+            <span>Có {stats.pendingOrders} đơn hàng đang chờ xác nhận.</span>
           </div>
         </div>
 
@@ -430,7 +397,7 @@ export const AdminDashboard: React.FC = () => {
                       ord.status === 'CANCELLED' ? 'bg-rose-500/20 text-rose-400' :
                       'bg-amber-500/20 text-amber-400'
                     }`}>
-                      {ord.status}
+                      {({DELIVERED:'Đã giao',PENDING:'Chờ xác nhận',PROCESSING:'Đóng gói',SHIPPED:'Đang giao',CANCELLED:'Đã hủy'} as Record<string,string>)[ord.status] || ord.status}
                     </span>
                   </div>
                 </div>
@@ -443,7 +410,7 @@ export const AdminDashboard: React.FC = () => {
       {/* Top Best Selling Shoes */}
       <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800/90 shadow-xl space-y-4">
         <h3 className="text-sm font-black uppercase text-white font-mono flex items-center gap-2 border-b border-slate-800 pb-3">
-          <Package size={18} className="text-emerald-400" /> TOP SẢN PHẨM GIÀY BÓNG ĐÁ BÁN CHẠY NHẤT
+          <Package size={18} className="text-emerald-400" /> TOP GIÀY ĐÃ GIAO · THEO SỐ ĐÔI
         </h3>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -460,8 +427,8 @@ export const AdminDashboard: React.FC = () => {
                 </span>
                 <p className="font-bold text-white text-xs truncate mt-1">{prod.name}</p>
                 <div className="flex items-center justify-between text-[11px] mt-1">
-                  <span className="text-slate-400">Đã bán: <strong className="text-white">{prod.sold || 45} đôi</strong></span>
-                  <span className="font-black text-emerald-400 font-mono">{prod.price?.toLocaleString('vi-VN')} đ</span>
+                  <span className="text-slate-400">Đã giao: <strong className="text-white">{prod.sold} đôi</strong></span>
+                  <span className="font-black text-emerald-400 font-mono">Tiền hàng: {formatVND(prod.itemValue)}</span>
                 </div>
               </div>
             </div>

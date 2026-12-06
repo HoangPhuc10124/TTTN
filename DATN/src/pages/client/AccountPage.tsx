@@ -157,10 +157,10 @@ export const AccountPage: React.FC = () => {
     setAuthError('');
     try {
       if (authMode === 'LOGIN') {
-        await login(authForm.email, authForm.password);
+        await login({ email: authForm.email, password: authForm.password });
       } else {
         if (!authForm.name) throw new Error('Vui lòng nhập họ và tên');
-        await register(authForm.name, authForm.email, authForm.password, authForm.phone);
+        await register(authForm);
       }
     } catch (err: any) {
       setAuthError(err.message || 'Thao tác thất bại');

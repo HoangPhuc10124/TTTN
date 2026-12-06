@@ -6,7 +6,7 @@ interface AuthContextType {
   user: User | null;
   token: string | null;
   loading: boolean;
-  login: (credentials: any) => Promise<void>;
+  login: (credentials: { email: string; password: string }) => Promise<User>;
   socialLogin: (payload: { provider: string; name: string; email: string; avatar?: string; phone?: string }) => Promise<void>;
   register: (userData: any) => Promise<void>;
   logout: () => void;
@@ -17,7 +17,7 @@ const AuthContext = createContext<AuthContextType>({
   user: null,
   token: null,
   loading: true,
-  login: async () => {},
+  login: async () => { throw new Error('Chưa khởi tạo phiên đăng nhập'); },
   socialLogin: async () => {},
   register: async () => {},
   logout: () => {},
@@ -51,14 +51,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     loadUser();
   }, [token]);
 
-  const login = async (credentials: any) => {
+  const login: AuthContextType['login'] = async (credentials) => {
     const res = await api.login(credentials);
-    if (res.success) {
-      setAuthToken(res.token);
-      setToken(res.token);
-      setUser(res.user);
-      localStorage.setItem('fb_user', JSON.stringify(res.user));
+    if (!res.success || !res.user || !res.token) {
+      throw new Error(res.message || 'Đăng nhập không thành công');
     }
+    setAuthToken(res.token);
+    setToken(res.token);
+    setUser(res.user);
+    localStorage.setItem('fb_user', JSON.stringify(res.user));
+    return res.user;
   };
 
   const socialLogin = async (payload: { provider: string; name: string; email: string; avatar?: string; phone?: string }) => {

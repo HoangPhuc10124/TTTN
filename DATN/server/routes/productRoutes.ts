@@ -1,8 +1,17 @@
 import { Router } from 'express';
+import { readStock } from '../services/cartStock';
 import { initDBStore, saveDBStore } from '../services/dbStore';
 import { authenticateToken, requireAdmin } from '../middleware/authMiddleware';
 
 const router = Router();
+
+router.get('/:id/stock', async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const product = initDBStore().products.find(p => p.id === req.params.id);
+  if (!product) return res.status(404).json({ message: 'Không tìm thấy sản phẩm' });
+  try { return res.json(await readStock(product)); }
+  catch { return res.status(503).json({ message: 'Chưa đọc được tồn kho' }); }
+});
 
 // GET /api/products (Public with Search, Filter, Pagination, Sort)
 router.get('/', (req, res) => {

@@ -1,0 +1,1264 @@
+{
+  "users": [
+    {
+      "id": "usr-superadmin",
+      "name": "Quản Trị Viên Tối Cao",
+      "email": "admin@footballboots.vn",
+      "password": "$2b$10$ZFTW1mHAIuKgWS6wGF38xOj3LH5yA/y9.qTKm2.nAh/I7Ui/jcGsS",
+      "phone": "0901234567",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80",
+      "roleId": "role-superadmin",
+      "role": "SUPERADMIN",
+      "isVerified": true,
+      "createdAt": "2026-07-28T08:38:03.948Z",
+      "updatedAt": "2026-07-28T08:38:03.948Z"
+    },
+    {
+      "id": "usr-customer",
+      "name": "Nguyễn Văn Cầu Thủ",
+      "email": "customer@footballboots.vn",
+      "password": "$2b$10$ZFTW1mHAIuKgWS6wGF38xOGodD8HIAVBivmNLXIQYbCqtN16pw/LW",
+      "phone": "0987654321",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80",
+      "roleId": "role-customer",
+      "role": "CUSTOMER",
+      "isVerified": true,
+      "createdAt": "2026-07-28T08:38:03.948Z",
+      "updatedAt": "2026-07-28T08:38:03.948Z"
+    },
+    {
+      "id": "usr-1785229627353",
+      "name": "Nguyễn Văn Tòn",
+      "email": "toanmao@gmail123.com",
+      "password": "$2b$10$jcH2duGZz8yjQrkk2s13UelOV49ONsQTU6vE103Z6UNkGbBwiwTdy",
+      "phone": "0968541023",
+      "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&auto=format&fit=crop&q=80",
+      "roleId": "role-customer",
+      "role": "CUSTOMER",
+      "isVerified": true,
+      "createdAt": "2026-07-28T09:07:07.353Z",
+      "updatedAt": "2026-07-28T09:07:07.353Z"
+    },
+    {
+      "id": "usr-1795327917470",
+      "name": "Khách thử nghiệm",
+      "email": "khachtest01@example.com",
+      "password": "$2b$10$Q5Ls1nJZBolCj93y/gu12uZDFgLmudf3c.3qaHy7ddMnessY26rAO",
+      "phone": "0327075390",
+      "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&auto=format&fit=crop&q=80",
+      "roleId": "role-customer",
+      "role": "CUSTOMER",
+      "isVerified": true,
+      "createdAt": "2026-11-22T06:11:57.470Z",
+      "updatedAt": "2026-12-01T06:52:18.518Z"
+    },
+    {
+      "id": "usr-1796113329433",
+      "name": "Khách kiểm thử CĐ2",
+      "email": "cd2.test01@example.com",
+      "password": "$2b$10$mwghIj92tdlmCC3t76g2G.wBVmxcm0F0e.9RuB2oLEqV6rJR5BiHa",
+      "phone": "0327075399",
+      "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&auto=format&fit=crop&q=80",
+      "roleId": "role-customer",
+      "role": "CUSTOMER",
+      "isVerified": true,
+      "createdAt": "2026-12-01T08:22:09.445Z",
+      "updatedAt": "2026-12-01T08:22:09.456Z"
+    }
+  ],
+  "roles": [
+    {
+      "id": "role-superadmin",
+      "name": "SUPERADMIN",
+      "description": "Toàn quyền quản trị hệ thống"
+    },
+    {
+      "id": "role-admin",
+      "name": "ADMIN",
+      "description": "Quản lý bán hàng, đơn hàng và sản phẩm"
+    },
+    {
+      "id": "role-editor",
+      "name": "EDITOR",
+      "description": "Biên tập tin tức, bài viết và banners"
+    },
+    {
+      "id": "role-customer",
+      "name": "CUSTOMER",
+      "description": "Khách hàng mua sắm"
+    }
+  ],
+  "permissions": [
+    {
+      "id": "perm-p-read",
+      "code": "PRODUCTS_READ",
+      "name": "Xem sản phẩm"
+    },
+    {
+      "id": "perm-p-write",
+      "code": "PRODUCTS_WRITE",
+      "name": "Thêm/sửa/xóa sản phẩm"
+    },
+    {
+      "id": "perm-o-manage",
+      "code": "ORDERS_MANAGE",
+      "name": "Quản lý đơn hàng"
+    },
+    {
+      "id": "perm-u-manage",
+      "code": "USERS_MANAGE",
+      "name": "Quản lý người dùng"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-tf",
+      "name": "Turf (TF)",
+      "slug": "turf-tf",
+      "description": "Đinh dăm TF chuyên dành cho sân cỏ nhân tạo Việt Nam",
+      "image": "https://images.unsplash.com/photo-1511886929837-354d827aae26?w=600&auto=format&fit=crop&q=80",
+      "isActive": true
+    },
+    {
+      "id": "cat-fg",
+      "name": "Firm Ground (FG)",
+      "slug": "firm-ground-fg",
+      "description": "Đinh FG chuẩn sân cỏ tự nhiên cao cấp",
+      "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRiYQtOUCuwEFkm2gIpYe8YQ1P1wYcRd_yDimls4xXxsmpsq4eXPkx8XAGrA-xr",
+      "isActive": true,
+      "updatedAt": "2026-07-30T03:13:47.069Z"
+    },
+    {
+      "id": "cat-ag",
+      "name": "Artificial Grass (AG)",
+      "slug": "artificial-grass-ag",
+      "description": "Đinh tròn AG bám sân cỏ nhân tạo dày",
+      "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSd0igIkWEEqv0y9WGSv952zJnhtL4Vc1lilWS7zgyWC4VkQr2gklm-IlsCCQqV",
+      "isActive": true,
+      "updatedAt": "2026-07-30T03:15:06.668Z"
+    },
+    {
+      "id": "cat-ic",
+      "name": "Indoor (IC)",
+      "slug": "indoor-ic",
+      "description": "Đế bằng IC cho thi đấu Futsal & sàn phẳng",
+      "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSsqfZS6uyTX0DDhS9PbqSlgZUuczIpD37Rhkzi92iQIxrGaqDlXBTFznJafGph",
+      "isActive": true,
+      "updatedAt": "2026-07-30T03:17:03.133Z"
+    },
+    {
+      "id": "cat-pro",
+      "name": "Chuyên Nghiệp (Pro)",
+      "slug": "professional",
+      "description": "Phiên bản Elite & Pro cao cấp nhất",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTArjLmjdxCIVQx1FMVlbLLMEs5obKgR1-FCbXz_UpMMBtaXSJDoKeciMLOK2b",
+      "isActive": true,
+      "updatedAt": "2026-07-30T03:18:16.893Z"
+    },
+    {
+      "id": "cat-1796108832548",
+      "name": "\tTrẻ em (Kids)",
+      "slug": "tre-em-kids",
+      "description": "\tGiày bóng đá dành cho trẻ em.",
+      "image": "/uploads/image-1796108771403-188992958.jpg",
+      "isActive": true,
+      "createdAt": "2026-12-01T07:07:12.548Z",
+      "updatedAt": "2026-12-01T07:07:12.548Z"
+    }
+  ],
+  "brands": [
+    {
+      "id": "b-nike",
+      "name": "NIKE",
+      "slug": "nike",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg",
+      "country": "Mỹ",
+      "description": "Thương hiệu giày bóng đá hàng đầu thế giới với Mercurial, Phantom, Tiempo",
+      "isActive": true,
+      "updatedAt": "2026-08-04T09:15:25.899Z"
+    },
+    {
+      "id": "b-adidas",
+      "name": "Adidas",
+      "slug": "adidas",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg",
+      "country": "Đức",
+      "description": "Đỉnh cao tốc độ & kiểm soát bóng với F50, Predator, Copa",
+      "isActive": true,
+      "updatedAt": "2026-08-04T02:12:00.000Z"
+    },
+    {
+      "id": "b-puma",
+      "name": "Puma",
+      "slug": "puma",
+      "logo": "https://upload.wikimedia.org/wikipedia/en/2/24/Puma_logo.svg",
+      "country": "Đức",
+      "description": "Sáng tạo & bứt phá cùng Future 7, Ultra, King",
+      "isActive": true,
+      "updatedAt": "2026-08-04T02:12:00.000Z"
+    },
+    {
+      "id": "b-mizuno",
+      "name": "Mizuno",
+      "slug": "mizuno",
+      "logo": "https://images.seeklogo.com/logo-png/43/1/mizuno-logo-png_seeklogo-434752.png",
+      "country": "Nhật Bản",
+      "description": "Da thật K-Leather siêu êm, vừa vặn chân người Việt",
+      "isActive": true,
+      "updatedAt": "2026-08-04T02:12:00.000Z"
+    },
+    {
+      "id": "b-kamito",
+      "name": "Kamito",
+      "slug": "kamito",
+      "country": "Việt Nam",
+      "logo": "https://trangnguyensport.com/wp-content/uploads/2019/10/logo-kamito.png",
+      "description": "Giày bóng đá thương hiệu Việt tối ưu cho bàn chân bè",
+      "isActive": true,
+      "updatedAt": "2026-08-04T02:12:00.000Z"
+    },
+    {
+      "id": "b-zocker",
+      "name": "Zocker",
+      "slug": "zocker",
+      "country": "Việt Nam",
+      "logo": "https://file.hstatic.net/1000061481/file/logo3_92730347b76546a38634def5984631ec_master.png",
+      "description": "Giày phủi chất lượng giá bình dân",
+      "isActive": true,
+      "updatedAt": "2026-08-04T02:12:00.000Z"
+    },
+    {
+      "id": "b-joma",
+      "name": "Joma",
+      "slug": "joma",
+      "country": "Tây Ban Nha",
+      "logo": "https://images.seeklogo.com/logo-png/35/2/joma-logo-png_seeklogo-350643.png",
+      "description": "Vua Futsal thế giới với Top Flex",
+      "isActive": true,
+      "updatedAt": "2026-08-04T02:12:00.000Z"
+    },
+    {
+      "id": "b-nb",
+      "name": "New Balance",
+      "slug": "new-balance",
+      "country": "Mỹ",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/e/ea/New_Balance_logo.svg",
+      "description": "Bứt phá độc đáo cùng Furon & Tekela",
+      "isActive": true,
+      "updatedAt": "2026-08-04T02:12:00.000Z"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-1",
+      "name": "Nike Mercurial Vapor 16 Pro TF - Blueprint Pack",
+      "slug": "nike-mercurial-vapor-16-pro-tf-blueprint",
+      "sku": "NK-VP16-PRO-TF",
+      "categoryId": "cat-tf",
+      "brandId": "b-nike",
+      "price": 3290000,
+      "salePrice": 2890000,
+      "isNew": true,
+      "isSale": true,
+      "isBest": true,
+      "description": "⚡ BỨT TỐC XUẤT THẦN - BỌC LÓT HOÀN HẢO CÙNG NIKE MERCURIAL VAPOR 16 PRO TF (BLUEPRINT PACK)\n\nNike Mercurial Vapor 16 Pro TF \"Blueprint Pack\" là mẫu giày bóng đá sân cỏ nhân tạo cao cấp thế hệ mới nhất năm 2026. Lấy cảm hứng từ những bản vẽ thiết kế kỹ thuật (Blueprint), đôi giày sở hữu tông màu Xanh Blue Hero trẻ trung, hiện đại và vô cùng nổi bật trên sân cỏ.\n\n🔥 NHỮNG CÔNG NGHỆ ĐỘT PHÁ:\n• Đệm Air Zoom 3/4 gót chân: Trang bị túi khí Air Zoom cải tiến phản hồi lực tức thì, giúp giảm chấn tối đa cho cổ chân và khớp gối khi bứt tốc hay tiếp đất mạnh trên bề mặt sân cỏ nhân tạo.\n• Thân dệt Flyknit & NIKESKIN: Lớp vỏ co giãn ôm khít bàn chân như một lớp da thứ hai, phủ vân hằn 3D NIKESKIN tăng ma sát khống chế bóng dính và đi bóng tốc độ cao chuẩn xác.\n• Đế đinh dăm TF độc quyền: Bố trí các đinh cao su đúc hình elip linh hoạt theo chuyển động bàn chân, bám sân cực tốt ngay cả khi sân mưa ẩm hay trơn trượt.\n• Thiết kế cổ thun ôm sát: Ngăn hạt cao su rơi vào bên trong giày và cố định gót chân chắc chắn.\n\n🎯 PHÙ HỢP VỚI LỐI CHƠI NÀO?\n• Vị trí: Tiền đạo cánh, tiền vệ tấn công, các cầu thủ ưa thích lối chơi tốc độ, rê dắt và dứt điểm nhanh.\n• Form chân: Phù hợp nhất cho chân thon và chân thon vừa.",
+      "specifications": "{\"Phân loại đinh\":\"Turf (TF) - Sân cỏ nhân tạo\",\"Chất liệu thân\":\"Flyknit cao cấp phủ NIKESKIN 3D\",\"Bộ đệm\":\"Nike Air Zoom gót chân phản hồi lực\",\"Form chân phù hợp\":\"Chân thon & thon vừa\",\"Trọng lượng\":\"215g / chiếc (size 41)\",\"Năm ra mắt\":\"2026\",\"Bộ sưu tập\":\"Blueprint Pack\",\"Xuất xứ\":\"Chính hãng Nike (Việt Nam / Indonesia)\"}",
+      "rating": 4.9,
+      "reviewCount": 38,
+      "createdAt": "2026-07-28T08:38:03.740Z",
+      "updatedAt": "2026-08-04T01:58:00.000Z",
+      "primaryImage": "https://venifootball.com/cdn/shop/files/ChuteiraInfantilSocietyNikeMercurialVapor16ProTFBlueprintPack_1.png?v=1757066266"
+    },
+    {
+      "id": "prod-2",
+      "name": "Adidas F50 Elite TF - Advancement Pack",
+      "slug": "adidas-f50-elite-tf-advancement",
+      "sku": "AD-F50-ELITE-TF",
+      "categoryId": "cat-tf",
+      "brandId": "b-adidas",
+      "price": 3500000,
+      "salePrice": 2990000,
+      "isNew": true,
+      "isSale": true,
+      "isBest": true,
+      "description": "🚀 HUYỀN THOẠI TỐC ĐỘ TRỞ LẠI - ADIDAS F50 ELITE TF (ADVANCEMENT PACK)\n\nBiểu tượng tốc độ Adidas F50 chính thức tái sinh mạnh mẽ với phiên bản Elite TF thuộc bộ sưu tập \"Advancement Pack\". Phối màu Trắng / Xanh / Đỏ kinh điển kết hợp thiết kế khí động học hiện đại mang lại diện mạo thi đấu vô cùng đẳng cấp.\n\n🔥 NHỮNG CÔNG NGHỆ ĐỘT PHÁ:\n• Upper Fibertouch Siêu Nhẹ: Thân giày chế tác từ vật liệu tổng hợp siêu mỏng nhưng cực bền, cho cảm giác chạm bóng chân thật đến từng mi-li-mét.\n• Đế đệm Lightstrike cao cấp: Bộ đệm đúc nguyên khối Lightstrike từ các dòng giày chạy bộ cao cấp của Adidas, mang lại độ êm vượt trội, chống thốn gót tuyệt đối khi chạy nhảy liên tục.\n• Vân nén Compression Fit & Lưỡi gà bọc đệm: Lưỡi gà dệt liền ôm sát mu bàn chân, giữ cho form giày luôn cố định và khóa chặt gót chân khi chuyển hướng đột ngột.\n• Đinh cao su TF độc quyền: Thiết kế phân tầng độc đáo giúp bám sân vượt trội gấp 1.5 lần đinh dăm truyền thống.\n\n🎯 PHÙ HỢP VỚI LỐI CHƠI NÀO?\n• Vị trí: Cầu thủ tốc độ, chạy cánh, tiệm cận lối chơi phối hợp nhanh nhạy và phản công chớp nhoáng.\n• Form chân: Thích hợp cho form chân thon và bè vừa.",
+      "specifications": "{\"Phân loại đinh\":\"Turf (TF) - Sân cỏ nhân tạo\",\"Chất liệu thân\":\"Fibertouch Upper siêu nhẹ + Vân 3D\",\"Bộ đệm\":\"Lightstrike cao cấp chống thốn gót\",\"Form chân phù hợp\":\"Chân thon & Bè nhẹ\",\"Trọng lượng\":\"208g / chiếc (size 41)\",\"Năm ra mắt\":\"2026\",\"Bộ sưu tập\":\"Advancement Pack\",\"Xuất xứ\":\"Chính hãng Adidas (Indonesia)\"}",
+      "rating": 5,
+      "reviewCount": 42,
+      "createdAt": "2026-07-28T08:38:03.740Z",
+      "updatedAt": "2026-08-04T01:58:00.000Z",
+      "primaryImage": "https://www.sport9.vn/images/thumbs/002/0023418_adidas-f50-pro-tf-advancement-trangxanh-if1323.jpeg"
+    },
+    {
+      "id": "prod-3",
+      "name": "Puma Future 7 Ultimate FG/AG - Formula Pack",
+      "slug": "puma-future-7-ultimate-fg-ag",
+      "sku": "PM-FT7-ULT-FG",
+      "categoryId": "cat-fg",
+      "brandId": "b-puma",
+      "price": 5290000,
+      "salePrice": 4490000,
+      "isNew": true,
+      "isSale": true,
+      "isBest": false,
+      "description": "🎨 SÁNG TẠO KHÔNG GIỚI HẠN CÙNG PUMA FUTURE 7 ULTIMATE FG/AG (FORMULA PACK)\n\nPuma Future 7 Ultimate FG/AG là mẫu giày thi đấu đinh cao cao cấp dành cho những nhạc trưởng sáng tạo trên sân cỏ tự nhiên và sân nhân tạo đạt chuẩn. Được lựa chọn bởi các siêu sao hàng đầu thế giới như Neymar Jr và Jack Grealish.\n\n🔥 NHỮNG CÔNG NGHỆ ĐỘT PHÁ:\n• Thân dệt FUZIONFIT360 cải tiến: Sự kết hợp hoàn hảo giữa sợi dệt co giãn cao cấp và dải định hình PWRTAPE hình chữ Y, cho phép bạn chọn thi đấu CÓ DÂY hoặc KHÔNG DÂY cực kỳ ôm chân.\n• Vân bám 3D PWRPRINT: Bố trí tại các vùng tiếp xúc bóng chiến lược, hỗ trợ khống chế, xoay xở và kiến tạo chính xác tới từng centimet.\n• Bộ đế Dynamic Motion System 2 lớp: Cho khả năng linh hoạt xoay chuyển 360 độ, lực bám đế vượt trội giúp phản ứng cực nhanh trong các tình huống tranh chấp.\n• Lót giày NanoGrip: Giảm tối đa sự xê dịch bàn chân bên trong giày, chống phồng rộp gót chân.\n\n🎯 PHÙ HỢP VỚI LỐI CHƠI NÀO?\n• Vị trí: Tiền vệ trung tâm, hộ công, cầu thủ có phong cách chơi bóng sáng tạo, kiểm soát nhịp độ trận đấu.\n• Form chân: Phù hợp cho cả chân thon lẫn CHÂN BÈ TO NGANG nhờ chất liệu co giãn đa chiều.",
+      "specifications": "{\"Phân loại đinh\":\"Firm Ground / Artificial Grass (FG/AG)\",\"Chất liệu thân\":\"FUZIONFIT360 dệt co giãn + PWRTAPE kép\",\"Công nghệ đế\":\"Dynamic Motion System kép xoay 360 độ\",\"Form chân phù hợp\":\"Chân thon & Bè to ngang\",\"Trọng lượng\":\"220g / chiếc (size 41)\",\"Năm ra mắt\":\"2026\",\"Bộ sưu tập\":\"Formula Pack\",\"Xuất xứ\":\"Chính hãng Puma (Vietnam)\"}",
+      "rating": 4.8,
+      "reviewCount": 19,
+      "createdAt": "2026-07-28T08:38:03.740Z",
+      "updatedAt": "2026-08-04T01:58:00.000Z",
+      "primaryImage": "https://productimages.footy.com/6695d4de2533a3d58e280263/0/3840.webp?q=75"
+    },
+    {
+      "id": "prod-4",
+      "name": "Mizuno Morelia Neo IV Pro AS - White / Platinum",
+      "slug": "mizuno-morelia-neo-iv-pro-as-white",
+      "sku": "MZ-NEO4-PRO-AS",
+      "categoryId": "cat-tf",
+      "brandId": "b-mizuno",
+      "price": 3150000,
+      "salePrice": 2850000,
+      "isNew": false,
+      "isSale": true,
+      "isBest": true,
+      "description": "👑 VUA SÂN CỎ NHÂN TẠO VIỆT NAM - MIZUNO MORELIA NEO IV PRO AS (WHITE/PLATINUM)\n\nMizuno Morelia Neo IV Pro AS là đỉnh cao nghệ thuật chế tác giày bóng đá đến từ thương hiệu Nhật Bản. Mẫu giày nổi tiếng với sự êm ái tuyệt đối, chất da thật Kangaroo thượng hạng và phom dáng cực kỳ nịnh bàn chân người Việt.\n\n🔥 NHỮNG CÔNG NGHỆ ĐỘT PHÁ:\n• Mũi da thật Kangaroo (K-Leather): Phần mũi giày bằng da chuột túi siêu mềm mại, mang lại cảm giác bóng chân thật nhất, tăng độ chính xác cho các cú chích mũi hay chuyền dài.\n• Thân sau da nhân tạo cao cấp: Giữ phom giày bền bỉ, không bị nhão hay biến dạng sau thời gian dài sử dụng cường độ cao.\n• Bộ đệm Ka-Rebound êm ái: Giảm chấn hiệu quả cho các khớp cổ chân và gối khi thi đấu trên sân cỏ nhân tạo có chất lượng cỏ mỏng hay cứng.\n• Phom dáng chuẩn Việt Nam: Rộng rãi thoải mái, không gây đau tức hai bên rìa bàn chân đối với các cầu thủ có bàn chân bè to ngang.\n\n🎯 PHÙ HỢP VỚI LỐI CHƠI NÀO?\n• Vị trí: Mọi vị trí trên sân, đặc biệt thích hợp cho cầu thủ thích sự chắc chắn, êm chân và khống chế bóng tinh tế.\n• Form chân: Chuyên biệt cho CHÂN BÈ, BÈ NHIỀU và chân thon.",
+      "specifications": "{\"Phân loại đinh\":\"Turf (TF/AS) - Sân cỏ nhân tạo\",\"Chất liệu mũi\":\"Da thật Kangaroo (K-Leather) siêu êm\",\"Chất liệu thân\":\"Da nhân tạo cao cấp giữ form\",\"Form chân phù hợp\":\"Chân Bè, Bè nhiều & Thon\",\"Trọng lượng\":\"210g / chiếc (size 41)\",\"Xuất xứ\":\"Chính hãng Mizuno (Nhật Bản / Indonesia)\"}",
+      "rating": 5,
+      "reviewCount": 1,
+      "createdAt": "2026-07-28T08:38:03.740Z",
+      "updatedAt": "2026-08-04T01:58:00.000Z",
+      "primaryImage": "https://i.ebayimg.com/images/g/QqwAAeSwvAFqRpph/s-l1600.webp"
+    },
+    {
+      "id": "prod-5",
+      "name": "Kamito TA11 Pro Max TF - Tuấn Anh 11 Edition",
+      "slug": "kamito-ta11-pro-max-tf",
+      "sku": "KM-TA11-PRO-MAX",
+      "categoryId": "cat-tf",
+      "brandId": "b-kamito",
+      "price": 890000,
+      "salePrice": 790000,
+      "isNew": false,
+      "isSale": true,
+      "isBest": true,
+      "description": "🇻🇳 MẪU GIÀY BÓNG ĐÁ QUỐC DÂN - KAMITO TA11 PRO MAX TF (TUẤN ANH 11 EDITION)\n\nKamito TA11 Pro Max TF là mẫu giày đinh dăm quốc dân được phát triển dựa trên sự hợp tác trực tiếp giữa thương hiệu Kamito và Tuyển thủ Quốc gia Nguyễn Tuấn Anh. Đây là sự lựa chọn số 1 của cộng đồng bóng đá phủi Việt Nam nhờ chất lượng vượt trội trong tầm giá.\n\n🔥 NHỮNG CÔNG NGHỆ ĐỘT PHÁ:\n• Da nhân tạo KA-FIBER ULTRA siêu mềm: Bề mặt da êm mềm như da thật, chống thấm nước tốt, cực kỳ bền bỉ và dễ dàng vệ sinh sau trận đấu.\n• Bộ đệm giảm chấn Ka-Soft: Tăng cường độ êm lót đế, hấp thụ lực va đập tác động lên gót chân, bảo vệ dây chằng và khớp gối tối đa.\n• Dải vân kim cương nổi 3D: Tăng độ bám dính khi đỡ bóng và kiểm soát bóng bằng mu bàn chân hay lòng trong.\n• Đinh dăm cao su Ka-Spin: Thiết kế hình lục giác phân bổ khoa học, hạn chế trượt ngã khi tăng tốc hay quay người đột ngột.\n\n🎯 PHÙ HỢP VỚI LỐI CHƠI NÀO?\n• Vị trí: Phù hợp cho học sinh, sinh viên, người chơi phủi phong trào thi đấu ở mọi vị trí.\n• Form chân: Thiết kế đặc trị cho BÀN CHÂN BÈ VIỆT NAM.",
+      "specifications": "{\"Phân loại đinh\":\"Turf (TF) - Đinh dăm cao su đúc\",\"Chất liệu thân\":\"Da nhân tạo KA-FIBER ULTRA siêu mềm\",\"Công nghệ đệm\":\"Ka-Soft giảm chấn bảo vệ gối\",\"Form chân phù hợp\":\"Đặc trị chân BÈ Việt Nam\",\"Trọng lượng\":\"230g / chiếc (size 41)\",\"Xuất xứ\":\"Chính hãng Kamito (Việt Nam)\"}",
+      "rating": 4.7,
+      "reviewCount": 88,
+      "createdAt": "2026-07-28T08:38:03.740Z",
+      "updatedAt": "2026-08-04T01:58:00.000Z",
+      "primaryImage": "https://product.hstatic.net/200000264441/product/giay-da-banh-tuan-anh-kamito-ta11-trang_3b6223a0ac3040208eb6c763a2ed84d4_grande.jpg"
+    },
+    {
+      "id": "prod-6",
+      "name": "Joma Top Flex 2401 Indoor IC - Futsal Professional",
+      "slug": "joma-top-flex-2401-indoor-ic",
+      "sku": "JM-TF2401-IC",
+      "categoryId": "cat-ic",
+      "brandId": "b-joma",
+      "price": 1550000,
+      "salePrice": 1390000,
+      "isNew": true,
+      "isSale": true,
+      "isBest": false,
+      "description": "🇪🇸 GIÀY FUTSAL HUYỀN THOẠI THẾ GIỚI - JOMA TOP FLEX 2401 INDOOR IC\n\nJoma Top Flex là biểu tượng huyền thoại thống trị các giải đấu Futsal chuyên nghiệp trên toàn thế giới suốt hai thập kỷ qua. Mẫu giày đến từ Tây Ban Nha đem lại khả năng kiểm soát bóng bằng lòng chân và gầm giày vượt trội.\n\n🔥 NHỮNG CÔNG NGHỆ ĐỘT PHÁ:\n• Thân giày DA BÒ THẬT cao cấp: Cực kỳ mềm mại, co giãn đàn hồi ôm trọn bàn chân, cho cảm giác sút bóng và đỡ bóng chuẩn xác tuyệt đối.\n• Mũi giày bọc cao su gia cố (Protection): Bảo vệ ngón chân khi thực hiện các cú chích mũi kim chém bão đặc trưng trong Futsal.\n• Bề mặt đế cao su FLEXO công nghệ cao: Cung cấp độ linh hoạt uốn cong tuyệt vời theo từng bước chạy, không để lại vết vệt trên sàn gỗ/sàn bê tông (Non-marking).\n• Đệm lót EVA mật độ cao: Giảm chấn và phân bổ lực đều khắp bàn chân, hạn chế đau mỏi cơ sau nhiều giờ thi đấu.\n\n🎯 PHÙ HỢP VỚI LỐI CHƠI NÀO?\n• Sân thi đấu: Sàn Futsal trong nhà, sân bê tông, sân gạch, sân cỏ nhân tạo thảm mịn.\n• Lối chơi: Cầu thủ Futsal, thích chích mũi, rê dắt phạm vi hẹp và dứt điểm uy lực.\n• Form chân: Chân thon và CHÂN BÈ TO NGANG đều đi cực thích.",
+      "specifications": "{\"Phân loại đinh\":\"Indoor (IC) - Sàn Futsal / Sân bê tông\",\"Chất liệu thân\":\"Da bò thật cao cấp (Natural Leather)\",\"Bộ đế ngoài\":\"Cao su FLEXO chống mòn, xoay 360\",\"Gia cố mũi\":\"Bọc cao su Protection chích mũi lực\",\"Form chân phù hợp\":\"Chân bè & Chân thon\",\"Xuất xứ\":\"Chính hãng Joma (Tây Ban Nha)\"}",
+      "rating": 4.9,
+      "reviewCount": 27,
+      "createdAt": "2026-07-28T08:38:03.740Z",
+      "updatedAt": "2026-08-04T01:58:00.000Z",
+      "primaryImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnjDQjwTLImU-68p6KZTXLQO_b9D22IZIjJA&s"
+    },
+    {
+      "id": "prod-7",
+      "name": "Nike Phantom GX II Pro AG - Erling Haaland Special",
+      "slug": "nike-phantom-gx-ii-pro-ag",
+      "sku": "NK-PT-GX2-AG",
+      "categoryId": "cat-ag",
+      "brandId": "b-nike",
+      "price": 3890000,
+      "salePrice": 3490000,
+      "isNew": true,
+      "isSale": true,
+      "isBest": true,
+      "description": "💥 VŨ KHÍ SÁT THỦ VÙNG CẤM - NIKE PHANTOM GX II PRO AG (ERLING HAALAND EDITION)\n\nNike Phantom GX II Pro AG là dòng giày thi đấu chuyên nghiệp tích hợp những đột phá công nghệ mới nhất từ Nike Football. Tông màu Xanh Neon huyền bí kết hợp cảm hứng thi đấu bứt phá của siêu tiền đạo Erling Haaland.\n\n🔥 NHỮNG CÔNG NGHỆ ĐỘT PHÁ:\n• Thân dệt Nike Gripknit phủ rộng: Vật liệu dệt dính độc quyền bao phủ toàn bộ vùng tiếp xúc bóng mu bàn chân và má trong, mang lại khả năng dính bóng phi thường trong mọi điều kiện thời tiết.\n• Hệ thống dây ẩn Ghost Lacing System: Che phủ phần dây buộc giúp diện tích tiếp xúc bóng phẳng mịn, gia tăng độ uy lực và chính xác cho các cú sút mu trực diện.\n• Bộ đinh AG-Pro chuyên dụng sân cỏ nhân tạo: Đinh hình trụ tròn rỗng lòng giúp cắm sân vừa đủ, rút chân nhanh chóng và giảm chấn chấn thương gối.\n• Cổ thun Flyknit định hình: Ôm sát cổ chân giúp đôi giày trở thành một phần cơ thể.\n\n🎯 PHÙ HỢP VỚI LỐI CHƠI NÀO?\n• Vị trí: Tiền đạo cắm (ST), tiền vệ cánh, cầu thủ ưa thích các cú dứt điểm hiểm hóc và kiến tạo bóng xoáy.\n• Form chân: Phù hợp cho chân thon và chân thon vừa.",
+      "specifications": "{\"Phân loại đinh\":\"Artificial Grass (AG) - Sân cỏ nhân tạo chuẩn\",\"Chất liệu thân\":\"Nike Gripknit dệt dính dính bóng\",\"Hệ thống dây\":\"Ghost Lacing buộc ẩn phẳng mịn\",\"Form chân phù hợp\":\"Chân thon & Bè nhẹ\",\"Trọng lượng\":\"218g / chiếc (size 41)\",\"Xuất xứ\":\"Chính hãng Nike (Indonesia)\"}",
+      "rating": 4.9,
+      "reviewCount": 31,
+      "createdAt": "2026-07-28T08:38:03.740Z",
+      "updatedAt": "2026-08-04T01:58:00.000Z",
+      "primaryImage": "https://thumblr.uniid.it/product/384401/a900be714592.jpg?width=3840&format=webp&q=75"
+    },
+    {
+      "id": "prod-8",
+      "name": "Zocker Space Pro TF - Neon Green",
+      "slug": "zocker-space-pro-tf",
+      "sku": "ZK-SPACE-PRO-TF",
+      "categoryId": "cat-tf",
+      "brandId": "b-zocker",
+      "price": 750000,
+      "salePrice": 650000,
+      "isNew": false,
+      "isSale": true,
+      "isBest": false,
+      "description": "🌟 GIÀY PHỦI BÌNH DÂN CHẤT LƯỢNG CAO - ZOCKER SPACE PRO TF (NEON GREEN)\n\nZocker Space Pro TF là sự kết hợp hoàn hảo giữa độ bền bỉ, tính năng thi đấu ấn tượng và mức giá cực kỳ dễ tiếp cận cho học sinh, sinh viên cũng như các cầu thủ phong trào tại Việt Nam.\n\n🔥 NHỮNG CÔNG NGHỆ ĐỘT PHÁ:\n• Thân da PU cao cấp thế hệ mới: Bề mặt mềm mại, giữ màu cực tốt, bọc chống thấm nước giúp vệ sinh nhanh chóng sau những trận bóng dưới mưa.\n• Vân 3D ma sát hình kim cương: Tăng độ bám bóng khi rê dắt và hỗ trợ khống chế bóng bước một gọn gàng.\n• Đinh dăm kép ma sát cao: Thiết kế kết hợp giữa đinh tròn xoay chuyển và đinh tam giác gia tốc, hạn chế tối đa nguy cơ trượt ngã trên sân cỏ nhân tạo đã mòn.\n• Lót giày dán chặt: Không bị xô lệch hay dồn về phía mũi khi tăng tốc hoặc phanh gập.\n\n🎯 PHÙ HỢP VỚI LỐI CHƠI NÀO?\n• Đối tượng: Học sinh, sinh viên, người chơi phủi phong trào tuần 1-2 trận.\n• Form chân: Thiết kế phom rộng rãi, cực kỳ phù hợp cho CHÂN BÈ Việt Nam.",
+      "specifications": "{\"Phân loại đinh\":\"Turf (TF) - Đinh dăm kép cao su\",\"Chất liệu thân\":\"Da PU dẻo chống thấm nước\",\"Họa tiết\":\"Vân kim cương ma sát 3D\",\"Form chân phù hợp\":\"Chân Bè to ngang\",\"Trọng lượng\":\"235g / chiếc (size 41)\",\"Xuất xứ\":\"Chính hãng Zocker (Việt Nam)\"}",
+      "rating": 4.6,
+      "reviewCount": 45,
+      "createdAt": "2026-07-28T08:38:03.740Z",
+      "updatedAt": "2026-08-04T01:58:00.000Z",
+      "primaryImage": "https://koji.com.vn/anh-dai-dien/400/400/khung-green.jpg?v=L3Bob3RvL2FuaC1zYW4tcGhhbS9raHVuZy1ncmVlbi5qcGc="
+    },
+    {
+      "id": "prod-1785833752998",
+      "name": "New Balance Tekela v4 Pro TF - Metallic Silver",
+      "slug": "new-balance-tekela-v4-1785833752998",
+      "sku": "FB-464348",
+      "categoryId": "cat-tf",
+      "brandId": "b-nb",
+      "price": 2700000,
+      "salePrice": 2390000,
+      "isNew": true,
+      "isSale": true,
+      "isBest": false,
+      "primaryImage": "https://gfx.r-gol.com/media/res/products/927/146927/465x605/new-balance-furon-v6-pro-fg_1.png",
+      "description": "🎯 KIỂM SOÁT TOÀN DIỆN CÙNG NEW BALANCE TEKELA V4 PRO TF\n\nNew Balance Tekela v4 Pro TF là sự lựa chọn dành cho những cầu thủ ưa thích kiểm soát trận đấu và chuyền bóng chính xác. Thiết kế cổ cao không dây dệt ôm chân độc đáo mang lại vẻ ngoài cực kỳ ấn tượng.\n\n🔥 NHỮNG CÔNG NGHỆ ĐỘT PHÁ:\n• Thân dệt 3D Hypoknit: Cung cấp cảm giác bóng siêu nhạy, đồng thời giãn theo chuyển động chân mà không mất phom dáng.\n• Thiết kế Laceless Không Dây: Mang đến diện tích tiếp xúc bóng liền mạch 360 độ.\n• Đinh dăm cao su trợ lực: Hỗ trợ xoay chuyển hướng đột ngột rực rỡ trên sân cỏ nhân tạo.\n\n🎯 PHÙ HỢP VỚI LỐI CHƠI NÀO?\n• Vị trí: Tiền vệ trung tâm, cầu thủ phân phối bóng.\n• Form chân: Chân thon và chân vừa.",
+      "specifications": "{\"Phân loại đinh\":\"Turf (TF) - Sân cỏ nhân tạo\",\"Chất liệu thân\":\"3D Hypoknit dệt không dây\",\"Lót đệm\":\"EVA giảm chấn động\",\"Form chân phù hợp\":\"Chân thon & Chân vừa\",\"Trọng lượng\":\"210g / chiếc (size 41)\",\"Xuất xứ\":\"Chính hãng New Balance\"}",
+      "rating": 5,
+      "reviewCount": 8,
+      "createdAt": "2026-08-04T08:55:52.998Z",
+      "updatedAt": "2026-08-04T01:58:00.000Z"
+    },
+    {
+      "id": "prod-1796109384906",
+      "name": "\tGiày bóng đá trẻ em – Mẫu thử TC18",
+      "slug": "giy-bng-tr-em-mu-th-tc18-1796109384903",
+      "sku": "FB-339613",
+      "categoryId": "cat-1796108832548",
+      "brandId": "b-nike",
+      "price": 750000,
+      "salePrice": null,
+      "isNew": true,
+      "isSale": false,
+      "isBest": false,
+      "primaryImage": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&auto=format&fit=crop&q=80",
+      "description": "\tMẫu giày dùng để kiểm thử chức năng thêm sản phẩm vào danh mục Trẻ em.",
+      "specifications": "Đế đinh: TF / FG\nChất liệu: Da tổng hợp / Flyknit\nForm chân: Bè & Thon",
+      "rating": 5,
+      "reviewCount": 0,
+      "createdAt": "2026-12-01T07:16:24.906Z",
+      "updatedAt": "2026-12-01T07:16:46.200Z"
+    }
+  ],
+  "productImages": [
+    {
+      "id": "img-1785380392318-0",
+      "productId": "prod-1",
+      "url": "https://venifootball.com/cdn/shop/files/ChuteiraInfantilSocietyNikeMercurialVapor16ProTFBlueprintPack_1.png?v=1757066266",
+      "isPrimary": true,
+      "sortOrder": 0
+    },
+    {
+      "id": "img-1785380392318-1",
+      "productId": "prod-1",
+      "url": "https://product.hstatic.net/200000522193/product/z5647477549796_ef788038647c1ed832433aaf4deb83e5_0c682b86fe3a4570b1ef1590e52b3115_master.jpg",
+      "isPrimary": false,
+      "sortOrder": 1
+    },
+    {
+      "id": "img-1785380392318-2",
+      "productId": "prod-1",
+      "url": "https://media.soccerstore.vn/soccerstore/photobucket/FQ8687-400-3.jpg",
+      "isPrimary": false,
+      "sortOrder": 2
+    },
+    {
+      "id": "img-1785380498278-0",
+      "productId": "prod-2",
+      "url": "https://www.sport9.vn/images/thumbs/002/0023418_adidas-f50-pro-tf-advancement-trangxanh-if1323.jpeg",
+      "isPrimary": true,
+      "sortOrder": 0
+    },
+    {
+      "id": "img-1785380498278-1",
+      "productId": "prod-2",
+      "url": "https://www.sport9.vn/images/thumbs/002/0023407_adidas-f50-league-advancement-tf-trangxanh-if1343.jpeg",
+      "isPrimary": false,
+      "sortOrder": 1
+    },
+    {
+      "id": "img-1785380498278-2",
+      "productId": "prod-2",
+      "url": "https://www.jordan1.vn/wp-content/uploads/2024/11/Giay-Adidas-Adizero-F50-League-TF-Advancement-Pack-IF1343-1.png",
+      "isPrimary": false,
+      "sortOrder": 2
+    },
+    {
+      "id": "img-1785380569187-0",
+      "productId": "prod-3",
+      "url": "https://productimages.footy.com/6695d4de2533a3d58e280263/0/3840.webp?q=75",
+      "isPrimary": true,
+      "sortOrder": 0
+    },
+    {
+      "id": "img-1785380569187-1",
+      "productId": "prod-3",
+      "url": "https://www.futbolemotion.com/imagesarticulos/305926/750/bota-puma-future-7-match-fgag-wns-formula-pack-azul-0.webp",
+      "isPrimary": false,
+      "sortOrder": 1
+    },
+    {
+      "id": "img-1785380569187-2",
+      "productId": "prod-3",
+      "url": "https://soccershopusa.com/wp-content/uploads/2026/02/ultimate2.jpg",
+      "isPrimary": false,
+      "sortOrder": 2
+    },
+    {
+      "id": "img-1785380640369-0",
+      "productId": "prod-4",
+      "url": "https://i.ebayimg.com/images/g/QqwAAeSwvAFqRpph/s-l1600.webp",
+      "isPrimary": true,
+      "sortOrder": 0
+    },
+    {
+      "id": "img-1785380640369-1",
+      "productId": "prod-4",
+      "url": "https://i.ebayimg.com/images/g/KbIAAeSw-15qRpph/s-l1600.webp",
+      "isPrimary": false,
+      "sortOrder": 1
+    },
+    {
+      "id": "img-1785380640369-2",
+      "productId": "prod-4",
+      "url": "https://i.ebayimg.com/images/g/lF0AAeSwrHNqRpph/s-l1600.webp",
+      "isPrimary": false,
+      "sortOrder": 2
+    },
+    {
+      "id": "img-1785380740803-0",
+      "productId": "prod-5",
+      "url": "https://product.hstatic.net/200000264441/product/giay-da-banh-tuan-anh-kamito-ta11-trang_3b6223a0ac3040208eb6c763a2ed84d4_grande.jpg",
+      "isPrimary": true,
+      "sortOrder": 0
+    },
+    {
+      "id": "img-1785380740803-1",
+      "productId": "prod-5",
+      "url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7qNiQDuKmmij6xQoVsHt5RheCmVCNMsXZTQ&s",
+      "isPrimary": false,
+      "sortOrder": 1
+    },
+    {
+      "id": "img-1785380740803-2",
+      "productId": "prod-5",
+      "url": "https://product.hstatic.net/1000281067/product/giay-da-bong-san-co-de-tf-kamito-ta11-pro-mau-trang-h1_eb632a5c30a74b7ca82ebfcee5d620f3.png",
+      "isPrimary": false,
+      "sortOrder": 2
+    },
+    {
+      "id": "img-1785380852558-0",
+      "productId": "prod-6",
+      "url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnjDQjwTLImU-68p6KZTXLQO_b9D22IZIjJA&s",
+      "isPrimary": true,
+      "sortOrder": 0
+    },
+    {
+      "id": "img-1785380852558-1",
+      "productId": "prod-6",
+      "url": "https://cdn11.bigcommerce.com/s-bgbkv8f/images/stencil/1280x1280/products/15739/29972/TOPW2401IN_4__09951.1719904952.jpg?c=2?imbypass=on",
+      "isPrimary": false,
+      "sortOrder": 1
+    },
+    {
+      "id": "img-1785380852558-2",
+      "productId": "prod-6",
+      "url": "https://cdn11.bigcommerce.com/s-bgbkv8f/images/stencil/1280x1280/products/15739/29968/TOPW2401IN_2__73972.1719904909.jpg?c=2?imbypass=on",
+      "isPrimary": false,
+      "sortOrder": 2
+    },
+    {
+      "id": "img-1785380920735-0",
+      "productId": "prod-7",
+      "url": "https://thumblr.uniid.it/product/384401/a900be714592.jpg?width=3840&format=webp&q=75",
+      "isPrimary": true,
+      "sortOrder": 0
+    },
+    {
+      "id": "img-1785380920735-1",
+      "productId": "prod-7",
+      "url": "https://thumblr.uniid.it/product/384401/e99468ef7c9c.jpg?width=3840&format=webp&q=75",
+      "isPrimary": false,
+      "sortOrder": 1
+    },
+    {
+      "id": "img-1785380920735-2",
+      "productId": "prod-7",
+      "url": "https://supersports.com.vn/cdn/shop/files/HF1609-400-5_1024x1024.jpg?v=1770855449",
+      "isPrimary": false,
+      "sortOrder": 2
+    },
+    {
+      "id": "img-1785380988898-0",
+      "productId": "prod-8",
+      "url": "https://koji.com.vn/anh-dai-dien/400/400/khung-green.jpg?v=L3Bob3RvL2FuaC1zYW4tcGhhbS9raHVuZy1ncmVlbi5qcGc=",
+      "isPrimary": true,
+      "sortOrder": 0
+    },
+    {
+      "id": "img-1785380988898-1",
+      "productId": "prod-8",
+      "url": "https://koji.com.vn/photo/anh-san-pham/giay-da-bong-zocker-space-xanh-non-chuoi-4.jpg",
+      "isPrimary": false,
+      "sortOrder": 1
+    },
+    {
+      "id": "img-1785833752999-0",
+      "productId": "prod-1785833752998",
+      "url": "https://gfx.r-gol.com/media/res/products/927/146927/465x605/new-balance-furon-v6-pro-fg_1.png",
+      "isPrimary": true,
+      "sortOrder": 0
+    },
+    {
+      "id": "img-1785833752999-1",
+      "productId": "prod-1785833752998",
+      "url": "https://i1.t4s.cz/products/msf1fp65/new-balance-new-balance-furon-v6-pro-fg-363378-msf1fp65-960.jpg",
+      "isPrimary": false,
+      "sortOrder": 1
+    },
+    {
+      "id": "img-1785833752999-2",
+      "productId": "prod-1785833752998",
+      "url": "https://thumblr.uniid.it/product/245677/4126a0c42f98.jpg?width=3840&format=webp&q=75",
+      "isPrimary": false,
+      "sortOrder": 2
+    },
+    {
+      "id": "img-1796109406200-0",
+      "productId": "prod-1796109384906",
+      "url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&auto=format&fit=crop&q=80",
+      "isPrimary": true,
+      "sortOrder": 0
+    }
+  ],
+  "productVariants": [],
+  "sizes": [
+    {
+      "id": "sz-38",
+      "name": "38"
+    },
+    {
+      "id": "sz-39",
+      "name": "39"
+    },
+    {
+      "id": "sz-40",
+      "name": "40"
+    },
+    {
+      "id": "sz-41",
+      "name": "41"
+    },
+    {
+      "id": "sz-42",
+      "name": "42"
+    },
+    {
+      "id": "sz-43",
+      "name": "43"
+    },
+    {
+      "id": "sz-44",
+      "name": "44"
+    }
+  ],
+  "colors": [
+    {
+      "id": "cl-neon",
+      "name": "Xanh Neon Volta",
+      "hex": "#22c55e"
+    },
+    {
+      "id": "cl-black",
+      "name": "Đen Tuyền (Triple Black)",
+      "hex": "#111827"
+    },
+    {
+      "id": "cl-white",
+      "name": "Trắng Bạch Kim",
+      "hex": "#f8fafc"
+    },
+    {
+      "id": "cl-red",
+      "name": "Đỏ Lửa (Solar Red)",
+      "hex": "#ef4444"
+    },
+    {
+      "id": "cl-blue",
+      "name": "Xanh Hải Quân (Navy Blue)",
+      "hex": "#3b82f6"
+    }
+  ],
+  "inventory": [],
+  "orders": [
+    {
+      "id": "ord-1001",
+      "orderNumber": "FBS-20260728-1001",
+      "userId": "usr-customer",
+      "customerName": "Nguyễn Văn Cầu Thủ",
+      "customerEmail": "customer@footballboots.vn",
+      "customerPhone": "0987654321",
+      "shippingAddress": "350 Lê Văn Sỹ, Phường 14, Quận 3, TP. Hồ Chí Minh",
+      "status": "DELIVERED",
+      "paymentStatus": "PAID",
+      "paymentMethod": "COD",
+      "subtotal": 2890000,
+      "discountAmount": 100000,
+      "shippingFee": 30000,
+      "totalAmount": 2820000,
+      "notes": "Giao hàng buổi chiều giờ hành chính",
+      "createdAt": "2026-07-25T08:38:03.948Z",
+      "updatedAt": "2026-07-28T08:38:03.948Z"
+    },
+    {
+      "id": "ord-1002",
+      "orderNumber": "FBS-20260728-1002",
+      "userId": "usr-customer",
+      "customerName": "Trần Minh Quân",
+      "customerEmail": "tmquan@gmail.com",
+      "customerPhone": "0912345678",
+      "shippingAddress": "12 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh",
+      "status": "PROCESSING",
+      "paymentStatus": "PAID",
+      "paymentMethod": "BANK_TRANSFER",
+      "subtotal": 2990000,
+      "discountAmount": 0,
+      "shippingFee": 0,
+      "totalAmount": 2990000,
+      "notes": "Kiểm tra hàng đúng size 42 giúp em",
+      "createdAt": "2026-07-27T08:38:03.948Z",
+      "updatedAt": "2026-07-28T08:38:03.948Z"
+    },
+    {
+      "id": "ord-1785382307977",
+      "orderNumber": "FBS-20260730-7157",
+      "userId": "usr-customer",
+      "customerName": "Nguyễn Văn Cầu Thủ",
+      "customerEmail": "customer@footballboots.vn",
+      "customerPhone": "0987654321",
+      "shippingAddress": "12/101a ấp 4 xã đông thạnh hóc môn , hóc môn, TP. Hồ Chí Minh",
+      "status": "PENDING",
+      "paymentStatus": "PENDING",
+      "paymentMethod": "COD",
+      "subtotal": 2990000,
+      "discountAmount": 0,
+      "shippingFee": 0,
+      "totalAmount": 2990000,
+      "notes": "",
+      "createdAt": "2026-07-30T03:31:47.978Z",
+      "updatedAt": "2026-07-30T03:31:47.978Z"
+    },
+    {
+      "id": "ord-1785383236076",
+      "orderNumber": "FBS-20260730-8178",
+      "userId": "usr-customer",
+      "customerName": "Nguyễn Văn Cầu Thủ",
+      "customerEmail": "customer@footballboots.vn",
+      "customerPhone": "0987654321",
+      "shippingAddress": "12/101a ấp 24, Huyện Hóc Môn, TP. Hồ Chí Minh",
+      "status": "PENDING",
+      "paymentStatus": "PENDING",
+      "paymentMethod": "COD",
+      "subtotal": 11960000,
+      "discountAmount": 0,
+      "shippingFee": 0,
+      "totalAmount": 11960000,
+      "notes": "",
+      "createdAt": "2026-07-30T03:47:16.076Z",
+      "updatedAt": "2026-07-30T03:47:16.076Z"
+    },
+    {
+      "id": "ord-1785831292203",
+      "orderNumber": "FBS-20260804-4530",
+      "userId": "usr-customer",
+      "customerName": "Nguyễn Văn Cầu Thủ",
+      "customerEmail": "customer@footballboots.vn",
+      "customerPhone": "0987654321",
+      "shippingAddress": "12/101 a, Quận 3, TP. Hồ Chí Minh",
+      "status": "CANCELLED",
+      "paymentStatus": "PENDING",
+      "paymentMethod": "COD",
+      "subtotal": 13460000,
+      "discountAmount": 0,
+      "shippingFee": 0,
+      "totalAmount": 13460000,
+      "notes": "",
+      "createdAt": "2026-08-04T08:14:52.203Z",
+      "updatedAt": "2026-08-04T08:41:22.223Z"
+    },
+    {
+      "id": "ord-1795328260571",
+      "orderNumber": "FBS-20261122-9302",
+      "userId": "usr-1795327917470",
+      "customerName": "Khách thử nghiệm",
+      "customerEmail": "khachtest01@example.com",
+      "customerPhone": "0327075390",
+      "shippingAddress": "1050 quang trung, Quận 3, TP. Hồ Chí Minh",
+      "status": "DELIVERED",
+      "paymentStatus": "PENDING",
+      "paymentMethod": "COD",
+      "subtotal": 13120000,
+      "discountAmount": 0,
+      "shippingFee": 0,
+      "totalAmount": 13120000,
+      "notes": "",
+      "createdAt": "2026-11-22T06:17:40.571Z",
+      "updatedAt": "2026-11-22T06:29:05.458Z"
+    },
+    {
+      "id": "ord-1795421896342",
+      "orderNumber": "FBS-20261123-1618",
+      "userId": "usr-1795327917470",
+      "customerName": "Khách thử nghiệm",
+      "customerEmail": "khachtest01@example.com",
+      "customerPhone": "0327075390",
+      "shippingAddress": "1050 quang trung, Quận 3, TP. Hồ Chí Minh",
+      "status": "DELIVERED",
+      "paymentStatus": "PENDING",
+      "paymentMethod": "COD",
+      "subtotal": 2890000,
+      "discountAmount": 0,
+      "shippingFee": 0,
+      "totalAmount": 2890000,
+      "notes": "",
+      "createdAt": "2026-11-23T08:18:16.343Z",
+      "updatedAt": "2026-11-23T08:18:43.793Z"
+    }
+  ],
+  "orderItems": [
+    {
+      "id": "item-1",
+      "orderId": "ord-1001",
+      "productId": "prod-1",
+      "productName": "Nike Mercurial Vapor 16 Pro TF - Blueprint Pack",
+      "productImage": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&auto=format&fit=crop&q=80",
+      "size": "41",
+      "color": "Xanh Neon Volta",
+      "price": 2890000,
+      "quantity": 1,
+      "total": 2890000
+    },
+    {
+      "id": "item-2",
+      "orderId": "ord-1002",
+      "productId": "prod-2",
+      "productName": "Adidas F50 Elite TF - Advancement Pack",
+      "productImage": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800&auto=format&fit=crop&q=80",
+      "size": "42",
+      "color": "Trắng Bạch Kim",
+      "price": 2990000,
+      "quantity": 1,
+      "total": 2990000
+    },
+    {
+      "id": "item-ord-1785382307977-0",
+      "orderId": "ord-1785382307977",
+      "productId": "prod-2",
+      "productName": "Adidas F50 Elite TF - Advancement Pack",
+      "productImage": "https://www.sport9.vn/images/thumbs/002/0023418_adidas-f50-pro-tf-advancement-trangxanh-if1323.jpeg",
+      "size": "40",
+      "color": "Default",
+      "price": 2990000,
+      "quantity": 1,
+      "total": 2990000,
+      "createdAt": "2026-07-30T03:31:47.978Z"
+    },
+    {
+      "id": "item-ord-1785383236076-0",
+      "orderId": "ord-1785383236076",
+      "productId": "prod-2",
+      "productName": "Adidas F50 Elite TF - Advancement Pack",
+      "productImage": "https://www.sport9.vn/images/thumbs/002/0023418_adidas-f50-pro-tf-advancement-trangxanh-if1323.jpeg",
+      "size": "40",
+      "color": "Default",
+      "price": 2990000,
+      "quantity": 4,
+      "total": 11960000,
+      "createdAt": "2026-07-30T03:47:16.076Z"
+    },
+    {
+      "id": "item-ord-1785831292203-0",
+      "orderId": "ord-1785831292203",
+      "productId": "prod-2",
+      "productName": "Adidas F50 Elite TF - Advancement Pack",
+      "productImage": "https://www.sport9.vn/images/thumbs/002/0023418_adidas-f50-pro-tf-advancement-trangxanh-if1323.jpeg",
+      "size": "40",
+      "color": "Default",
+      "price": 2990000,
+      "quantity": 3,
+      "total": 8970000,
+      "createdAt": "2026-08-04T08:14:52.203Z"
+    },
+    {
+      "id": "item-ord-1785831292203-1",
+      "orderId": "ord-1785831292203",
+      "productId": "prod-3",
+      "productName": "Puma Future 7 Ultimate FG/AG - Formula Pack",
+      "productImage": "https://productimages.footy.com/6695d4de2533a3d58e280263/0/3840.webp?q=75",
+      "size": "40",
+      "color": "Default",
+      "price": 4490000,
+      "quantity": 1,
+      "total": 4490000,
+      "createdAt": "2026-08-04T08:14:52.203Z"
+    },
+    {
+      "id": "item-ord-1795328260571-0",
+      "orderId": "ord-1795328260571",
+      "productId": "prod-1",
+      "productName": "Nike Mercurial Vapor 16 Pro TF - Blueprint Pack",
+      "productImage": "https://venifootball.com/cdn/shop/files/ChuteiraInfantilSocietyNikeMercurialVapor16ProTFBlueprintPack_1.png?v=1757066266",
+      "size": "40",
+      "color": "Tiêu chuẩn",
+      "price": 2890000,
+      "quantity": 1,
+      "total": 2890000,
+      "createdAt": "2026-11-22T06:17:40.571Z"
+    },
+    {
+      "id": "item-ord-1795328260571-1",
+      "orderId": "ord-1795328260571",
+      "productId": "prod-4",
+      "productName": "Mizuno Morelia Neo IV Pro AS - White / Platinum",
+      "productImage": "https://i.ebayimg.com/images/g/QqwAAeSwvAFqRpph/s-l1600.webp",
+      "size": "40",
+      "color": "Tiêu chuẩn",
+      "price": 2850000,
+      "quantity": 1,
+      "total": 2850000,
+      "createdAt": "2026-11-22T06:17:40.571Z"
+    },
+    {
+      "id": "item-ord-1795328260571-2",
+      "orderId": "ord-1795328260571",
+      "productId": "prod-1",
+      "productName": "Nike Mercurial Vapor 16 Pro TF - Blueprint Pack",
+      "productImage": "https://venifootball.com/cdn/shop/files/ChuteiraInfantilSocietyNikeMercurialVapor16ProTFBlueprintPack_1.png?v=1757066266",
+      "size": "40",
+      "color": "Default",
+      "price": 2890000,
+      "quantity": 1,
+      "total": 2890000,
+      "createdAt": "2026-11-22T06:17:40.571Z"
+    },
+    {
+      "id": "item-ord-1795328260571-3",
+      "orderId": "ord-1795328260571",
+      "productId": "prod-3",
+      "productName": "Puma Future 7 Ultimate FG/AG - Formula Pack",
+      "productImage": "https://productimages.footy.com/6695d4de2533a3d58e280263/0/3840.webp?q=75",
+      "size": "40",
+      "color": "Default",
+      "price": 4490000,
+      "quantity": 1,
+      "total": 4490000,
+      "createdAt": "2026-11-22T06:17:40.571Z"
+    },
+    {
+      "id": "item-ord-1795421896342-0",
+      "orderId": "ord-1795421896342",
+      "productId": "prod-1",
+      "productName": "Nike Mercurial Vapor 16 Pro TF - Blueprint Pack",
+      "productImage": "https://venifootball.com/cdn/shop/files/ChuteiraInfantilSocietyNikeMercurialVapor16ProTFBlueprintPack_1.png?v=1757066266",
+      "size": "40",
+      "color": "Tiêu chuẩn",
+      "price": 2890000,
+      "quantity": 1,
+      "total": 2890000,
+      "createdAt": "2026-11-23T08:18:16.343Z"
+    }
+  ],
+  "payments": [],
+  "coupons": [
+    {
+      "id": "cp-1",
+      "code": "SOCCER100K",
+      "discountType": "FIXED",
+      "discountValue": 100000,
+      "minOrderAmount": 1000000,
+      "usageLimit": 50,
+      "usedCount": 12,
+      "startDate": "2026-01-01",
+      "endDate": "2026-12-31",
+      "isActive": true
+    },
+    {
+      "id": "cp-2",
+      "code": "FOOTBALL10",
+      "discountType": "PERCENT",
+      "discountValue": 10,
+      "minOrderAmount": 2000000,
+      "maxDiscountAmount": 300000,
+      "usageLimit": 100,
+      "usedCount": 34,
+      "startDate": "2026-01-01",
+      "endDate": "2026-12-31",
+      "isActive": true
+    },
+    {
+      "id": "cp-1785833453890",
+      "code": "SIEUSALET8",
+      "discountType": "PERCENTAGE",
+      "discountValue": 20,
+      "minOrderAmount": 0,
+      "maxDiscountAmount": null,
+      "usageLimit": 100,
+      "usedCount": 0,
+      "startDate": "2026-08-04T08:50:53.890Z",
+      "endDate": "2026-12-31",
+      "isActive": true,
+      "createdAt": "2026-08-04T08:50:53.890Z"
+    }
+  ],
+  "wishlists": [
+    {
+      "id": "w-1796571142080",
+      "userId": "usr-1795327917470",
+      "productId": "prod-1",
+      "createdAt": "2026-12-06T15:32:22.082Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev-1",
+      "userId": "usr-customer",
+      "productId": "prod-1",
+      "rating": 5,
+      "comment": "Giày xịn đét anh em ơi! Đệm Air Zoom nhún sướng chân vô cùng, ôm chân không bị nhấc gót!",
+      "userName": "Nguyễn Văn Cầu Thủ",
+      "userAvatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80",
+      "isApproved": true,
+      "createdAt": "2026-07-26T08:38:03.948Z"
+    },
+    {
+      "id": "rev-1785229711510",
+      "userId": "usr-1785229627353",
+      "productId": "prod-4",
+      "rating": 5,
+      "comment": "giày ngon",
+      "userName": "Nguyễn Văn Tòn",
+      "userAvatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&auto=format&fit=crop&q=80",
+      "isApproved": true,
+      "createdAt": "2026-07-28T09:08:31.510Z"
+    }
+  ],
+  "news": [
+    {
+      "id": "news-1",
+      "title": "Top 5 Đôi Giày Bóng Đá Sân Cỏ Nhân Tạo TF Đáng Mua Nhất 2026",
+      "slug": "top-5-doi-giay-bong-da-san-co-nhan-tao-tf-2026",
+      "summary": "Đánh giá chi tiết 5 mẫu giày đinh dăm TF sở hữu bộ đệm giảm chấn cao cấp, độ bám sân vượt trội và độ bền cực cao được đông đảo phủi thủ Việt Nam săn đón nhất năm 2026.",
+      "content": "Sân cỏ nhân tạo tại Việt Nam có đặc thù bề mặt cứng, chất lượng cỏ nhiều nơi mỏng và lót đệm cao su chưa thực sự chuẩn. Do đó, việc sở hữu một đôi giày bóng đá TF có bộ đệm giảm chấn êm ái là yếu tố tiên quyết giúp anh em bảo vệ cổ chân và khớp gối khi thi đấu cường độ cao.\n\nDưới đây là Đánh giá Top 5 mẫu giày đinh dăm TF xuất sắc nhất năm 2026 do Hoàng Phúc Store tổng hợp:\n\n1. NIKE MERCURIAL VAPOR 16 PRO TF (BLUEPRINT PACK)\n• Đứng đầu danh sách là siêu phẩm tốc độ mới nhất từ Nike. Sở hữu túi khí đệm Air Zoom 3/4 kéo dài từ gót đến giữa bàn chân, Vapor 16 Pro mang lại cảm giác phản hồi lực nảy cực đã trong từng bước bứt tốc.\n• Thân dệt Flyknit ôm khít kết hợp lớp phủ NIKESKIN 3D giúp khống chế bóng mượt mà.\n• Phù hợp: Cầu thủ tốc độ, thích chạy cánh và dứt điểm nhanh.\n\n2. ADIDAS F50 ELITE TF (ADVANCEMENT PACK)\n• Sự trở lại của huyền thoại F50 mang tới chất liệu Upper Fibertouch siêu nhẹ cùng bộ đệm Lightstrike nguyên khối êm ái chống thốn gót tuyệt đối.\n• Thiết kế đinh dăm cao su phân tầng cho khả năng bám sân mưa trơn trượt cực kỳ ấn tượng.\n• Phù hợp: Tiền vệ, tiền đạo ưa thích lối chơi nhanh nhạy, phản công chớp nhoáng.\n\n3. MIZUNO MORELIA NEO IV PRO AS\n• Được mệnh danh là \"Vua sân cỏ nhân tạo Việt Nam\", đôi giày chế tác từ Da thật Kangaroo (K-Leather) mang đến cảm giác êm mềm vượt trội ngay từ lần đầu xỏ chân.\n• Form dáng rộng rãi đặc trị cho bàn chân bè to ngang của người Việt.\n• Phù hợp: Mọi vị trí, đặc biệt là những ai tìm kiếm sự chắc chắn, kiểm soát bóng và êm chân tuyệt đối.\n\n4. PUMA FUTURE 7 ULTIMATE TF\n• Trang bị công nghệ PWRTAPE cải tiến kết hợp dải FUZIONFIT360 dệt co giãn, Future 7 cho phép người chơi lựa chọn đá CÓ DÂY hoặc KHÔNG DÂY vô cùng linh hoạt.\n• Vân bám PWRPRINT hỗ trợ chuyền bóng và dứt điểm xoáy hiểm hóc.\n\n5. KAMITO TA11 PRO MAX TF\n• Mẫu giày quốc dân hợp tác cùng tuyển thủ Nguyễn Tuấn Anh. Với mức giá hợp lý nhưng được trang bị da KA-FIBER ULTRA siêu mềm và đệm giảm chấn Ka-Soft, đây là sự lựa chọn số 1 cho học sinh, sinh viên và người chơi phủi phong trào.\n\n💡 LỜI KHUYÊN: Hãy đến trực tiếp cửa hàng Hoàng Phúc Store để được đo chân bằng máy scanner chuyên dụng và thử đúng size trước khi ra sân nhé!",
+      "image": "https://images.unsplash.com/photo-1511886929837-354d827aae26?w=800&auto=format&fit=crop&q=80",
+      "categoryId": "nc-1",
+      "categoryName": "Đánh giá giày bóng đá",
+      "author": "Chuyên Gia Phủi",
+      "viewCount": 1840,
+      "createdAt": "2026-08-02T08:38:03.740Z",
+      "updatedAt": "2026-08-04T02:22:00.000Z"
+    },
+    {
+      "id": "news-2",
+      "title": "Cách Chọn Size Giày Bóng Đá Chuẩn Xác Cho Bàn Chân Bè To Ngang",
+      "slug": "cach-chon-size-giay-bong-da-cho-chan-be",
+      "summary": "Hướng dẫn từng bước đo chiều dài và độ bè bàn chân tại nhà, cùng bí quyết chọn các dòng giày vừa vặn như Mizuno, Kamito mà không sợ đau tức ngón hay bó chân.",
+      "content": "Đến 70% người chơi bóng đá tại Việt Nam sở hữu bàn chân BÈ (bàn chân rộng to ngang hoặc mu bàn chân dày). Việc chọn nhầm một đôi giày form thon như Nike Mercurial hay Puma Ultra dễ dẫn tới tình trạng bị bóp chặt hai bên mạn bàn chân, gây thốn ngón và phồng rộp gót chỉ sau 15-20 phút thi đấu.\n\nDưới đây là quy trình 3 bước chọn size giày bóng đá chuẩn xác nhất tại nhà:\n\n📍 BƯỚC 1: ĐO KÍCH THƯỚC BÀN CHÂN CHUẨN XÁC\n1. Đặt một tờ giấy A4 sát mép tường.\n2. Đặt chân trần (hoặc mang tất thi đấu) lên tờ giấy, gót chân tựa sát vào tường.\n3. Dùng bút vạch một đường tại điểm dài nhất của ngón chân (thường là ngón cái hoặc ngón trỏ) và vạch 2 điểm rộng nhất ở 2 bên mạn bàn chân.\n4. Dùng thước đo chiều dài (CM) và chiều rộng (CM).\n\n📍 BƯỚC 2: TÍNH CỘNG SIZE CHO GIÀY BÓNG ĐÁ\n• Không chọn size giày đá bóng giống hệt size giày đi chơi / sneaker thông thường!\n• Lấy chiều dài đo được + thêm 0.5cm đến 1cm (đối với chân thon) hoặc + 1cm đến 1.2cm (đối với chân bè) để tạo khoảng trống hãm đà khi dậm nhảy phanh gập, tránh móng chân bị va đập vào mũi giày gây đen móng.\n\n📍 BƯỚC 3: LỰA CHỌN PHOM GIÀY TƯƠNG ỨNG\n• Chân Bè nhiều & Mu bàn chân dày: Ưu tiên chọn Mizuno (Morelia Neo IV Pro, Monarcida Neo), Kamito (TA11, Áo Đấu) hoặc Joma Top Flex. Chất liệu da thật hoặc da nhân tạo KA-Fiber Ultra sẽ thuần theo dáng chân rất nhanh sau 1-2 trận.\n• Chân Bè nhẹ / Chân vừa: Lựa chọn Adidas F50 Pro, Nike Phantom GX II, Puma Future 7.\n• Chân Thon dài: Phù hợp tuyệt đối với Nike Mercurial Vapor / Superfly, Adidas Predator.\n\n📌 MẸO THẦN THÁNH \"THUẦN GIÀY\":\nTrong 1-2 trận đầu tiên khi giày mới mua về còn hơi bó, anh em nên tháo lót giày ra đá hoặc bỏ bớt 1 nấc dây buộc trên cùng để chân làm quen với form giày, sau đó xỏ lót lại khi da giày đã giãn mềm!",
+      "image": "https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?w=800&auto=format&fit=crop&q=80",
+      "categoryId": "nc-2",
+      "categoryName": "Kinh nghiệm chọn giày",
+      "author": "Hoàng Phúc BTV",
+      "viewCount": 1420,
+      "createdAt": "2026-08-01T10:15:00.000Z",
+      "updatedAt": "2026-08-04T02:22:00.000Z"
+    },
+    {
+      "id": "news-3",
+      "title": "Phân Biệt Đinh Giày Bóng Đá TF, FG, AG, IC - Nên Chọn Loại Nào Cho Sân Phủi Việt Nam?",
+      "slug": "phan-biet-dinh-giay-bong-da-tf-fg-ag-ic",
+      "summary": "Giải mã toàn bộ các loại đinh giày bóng đá phổ biến trên thị trường: Turf (TF), Firm Ground (FG), Artificial Grass (AG) và Indoor (IC) để bạn chọn đúng loại đinh phù hợp nhất cho từng bề mặt sân.",
+      "content": "Rất nhiều anh em đam mê trái bóng tròn hay nhầm lẫn giữa các loại đinh giày bóng đá, dẫn đến việc đi sai đinh sân gây lật cổ chân, đau khớp gối hoặc trơn trượt nguy hiểm.\n\nCùng Hoàng Phúc Store phân biệt rõ ràng 4 loại đinh giày phổ biến nhất hiện nay:\n\n1. ĐINH TURF (TF) - ĐINH DĂM CAO SU (DÙNG CHO SÂN CỎ NHÂN TẠO PHỔ BIẾN)\n• Đặc điểm: Đế giày chứa hàng chục đinh cao su đúc nhỏ dạng hình tròn, hình elip hoặc hình thoi.\n• Bề mặt sân: Phù hợp 95% sân cỏ nhân tạo tại Việt Nam (sân 5 người, sân 7 người có lớp cỏ ngắn, cỏ mỏng hoặc cỏ cuộn).\n• Ưu điểm: Phân bổ lực đều, đế cao su êm ái chống thốn gót, rủi ro chấn thương lật sơ mi (lật cổ chân) cực kỳ thấp.\n\n2. ĐINH ARTIFICIAL GRASS (AG) - ĐINH NHỰA TRÒN NỔI (SÂN CỎ NHÂN TẠO ĐẠT CHUẨN)\n• Đặc điểm: Làm bằng nhựa tổng hợp đúc, các đinh hình trụ tròn rỗng lòng, chiều cao đinh trung bình từ 0.8cm - 1cm.\n• Bề mặt sân: Phù hợp sân cỏ nhân tạo chất lượng cao (cỏ dày, cao, hạt cao su trải đều).\n• Ưu điểm: Bám sân siêu tốt, hỗ trợ tăng tốc và cắm sân cực bốc. Tuy nhiên không nên đá ở sân cỏ mỏng vì dễ bị giắt đinh gây chấn thương gối.\n\n3. ĐINH FIRM GROUND (FG) - ĐINH CAO CHO SÂN CỎ TỰ NHIÊN\n• Đặc điểm: Các đinh hình lưỡi dao hoặc hình đao bằng nhựa cứng, độ cao đinh lớn (1.2cm - 1.5cm).\n• Bề mặt sân: Sân cỏ tự nhiên tiêu chuẩn thi đấu 11 người.\n• Tuyệt đối KHÔNG sử dụng đinh FG trên sân cỏ nhân tạo vì rủi ro trượt ngã và gãy đinh cực kỳ cao!\n\n4. ĐINH INDOOR (IC) - ĐẾ BẰNG CAO SU (FUTSAL & SÂN BÊ TÔNG)\n• Đặc điểm: Bề mặt đế bằng phẳng chế tác từ cao su ma sát cao với các đường rãnh FLEXO linh hoạt.\n• Bề mặt sân: Sàn Futsal gỗ / thảm trong nhà, sân bê tông, sân gạch hoặc sân đất nén.\n\n💡 KẾT LUẬN: Nếu bạn thi đấu phủi phong trào cuối tuần ở các cụm sân cỏ nhân tạo Việt Nam, ĐI ĐINH TF LÀ SỰ LỰA CHỌN AN TOÀN VÀ TỐI ƯU NHẤT!",
+      "image": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800&auto=format&fit=crop&q=80",
+      "categoryId": "nc-2",
+      "categoryName": "Kinh nghiệm chọn giày",
+      "author": "Chuyên Gia Phủi",
+      "viewCount": 2150,
+      "createdAt": "2026-08-03T14:30:00.000Z",
+      "updatedAt": "2026-08-04T02:22:00.000Z"
+    },
+    {
+      "id": "news-4",
+      "title": "Bí Quyết Vệ Sinh & Bảo Quản Giày Bóng Đá Bền Đẹp Như Mới Suốt 3 Năm",
+      "slug": "bi-quyet-ve-sinh-bao-quan-giay-bong-da-ben-dep",
+      "summary": "Bộ bí kíp 5 bước làm sạch giày bóng đá da thật & da tổng hợp sau trận đấu mưa ẩm, chống ố vàng, bong keo và khử mùi hôi hiệu quả 100%.",
+      "content": "Một đôi giày bóng đá chính hãng có giá từ vài trăm nghìn đến vài triệu đồng. Tuy nhiên nếu không biết bảo quản đúng cách sau mỗi trận thi đấu (đặc biệt là trong mùa mưa ẩm), giày rất dễ bị mục da, bong keo gót và bốc mùi hôi khó chịu.\n\nDưới đây là 5 quy tắc vàng giúp đôi giày chiến của bạn luôn bền đẹp:\n\n✨ 1. XỬ LÝ NGAY SẢN PHẨM SAU TRẬN ĐẤU\n• Đừng bao giờ vứt nguyên đôi giày ướt dính bùn đất trong túi xách qua đêm! Vừa về nhà, hãy tháo lót giày và dây giày ra riêng.\n• Dùng khăn ẩm lau sạch bùn đất bên ngoài thân giày.\n\n✨ 2. VỆ SINH ĐÚNG CÁCH CHO TỪNG CHẤT LIỆU\n• Giày Da Thật (Kangaroo / Da Bò): Tuyệt đối KHÔNG giặt xả trực tiếp dưới vòi nước hay ngâm xà phòng. Dùng khăn mềm vắt khô lau bề mặt da, sử dụng xi chuyên dụng hoặc kem dưỡng da giày bóng đá (Leather Conditioner) để giữ độ ẩm tự nhiên.\n• Giày Da Nhân Tạo / Flyknit: Dùng bàn chải lông mềm (hoặc bàn chải đánh răng cũ) kết hợp dung dịch vệ sinh giày chuyên dụng (Crep Protect, Jason Markk) đánh nhẹ tay.\n\n✨ 3. NÓI KHÔNG VỚI NẮNG GẮT VÀ MÁY SẤY NÓNG\n• Nhiệt độ cao từ ánh nắng mặt trời chiếu trực tiếp hoặc máy sấy tóc nóng sẽ làm giòn da, biến dạng đế cao su và làm chảy lớp keo nhiệt ép xung quanh mép giày.\n• Hãy phơi giày ở nơi khô ráo, thoáng gió. Muốn giày khô nhanh, hãy nhét giấy báo cũ vo tròn vào bên trong lòng giày để hút ẩm siêu tốc!\n\n✨ 4. KHỬ MÙI HÔI VÀ NẤM MỐC LÒNG GIÀY\n• Sử dụng chai xịt khử mùi giày bóng đá hoặc đặt túi than hoạt tính / túi hút ẩm vào lòng giày sau khi khô.\n\n✨ 5. CẤP ẨM & BẢO QUẢN KHI KHÔNG SỬ DỤNG\n• Nếu không thi đấu trong thời gian dài, hãy nhét cây giữ form (Shoe Trees) hoặc vo giấy căng lòng giày để giữ nguyên phom dáng ban đầu.",
+      "image": "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?w=800&auto=format&fit=crop&q=80",
+      "categoryId": "nc-3",
+      "categoryName": "Tin tức đồ tập & phụ kiện",
+      "author": "Kỹ Thuật Viên HoangPhuc",
+      "viewCount": 980,
+      "createdAt": "2026-08-03T18:20:00.000Z",
+      "updatedAt": "2026-08-04T02:22:00.000Z"
+    },
+    {
+      "id": "news-5",
+      "title": "Bộ Sưu Tập Giày Bóng Đá \"Blueprint Pack\" & \"Advancement Pack\" Bùng Nổ Mùa Giải 2026",
+      "slug": "bo-suu-tap-giay-bong-da-blueprint-advancement-pack-2026",
+      "summary": "Đột phá diện mạo công nghệ từ hai gã khổng lồ Nike và Adidas với phối màu sắc nét, chất liệu mỏng nhẹ đột phá cho mùa giải mới.",
+      "content": "Mùa giải 2026 chính thức ghi dấu sự trở lại mạnh mẽ của các bộ sưu tập giày bóng đá hàng đầu thế giới từ hai gã khổng lồ Nike và Adidas.\n\n🔵 NIKE \"BLUEPRINT PACK\" - BẢN VẼ KỸ THUẬT CỦA TỐC ĐỘ\n• Lấy cảm hứng từ những bản vẽ thiết kế kỹ thuật Blueprint huyền thoại của nhà thiết kế Bill Bowerman, Nike trình làng phối màu Blue Hero thanh thoát kết hợp biểu tượng Swoosh phác thảo tinh xảo.\n• Dòng Mercurial Vapor 16 & Superfly 10 dẫn đầu bộ sưu tập với nâng cấp đáng giá ở túi khí Air Zoom co giãn giảm chấn tốt hơn 15% so với thế hệ tiền nhiệm.\n• Phantom GX II & Tiempo Legend 10 cũng khoác lên mình sắc xanh mát mắt, hứa hẹn làm chao đảo mọi sân cỏ.\n\n🔴 ADIDAS \"ADVANCEMENT PACK\" - TÁI SINH HUYỀN THOẠI F50\n• Không hề kém cạnh, Adidas tung ra bộ sưu tập Advancement Pack đánh dấu sự tái sinh chính thức của dòng giày tốc độ F50 huyền thoại sau 9 năm vắng bóng.\n• Sự kết hợp giữa sắc trắng tinh khôi, dải 3 sọc xanh thanh lịch cùng điểm nhấn màu đỏ rực rỡ mang đến diện mạo vừa hoài niệm vừa đậm chất hiện đại.\n• Đỉnh cao nằm ở chất liệu thân Fibertouch siêu nhẹ chỉ 185g cho phiên bản đinh FG và bộ đệm Lightstrike nảy cực êm cho bản TF.\n\nHiện toàn bộ các sản phẩm thuộc hai bộ sưu tập đình đám này đã chính thức cập bến kệ hàng tại hệ thống Hoàng Phúc Store với đầy đủ các phân khúc từ Academy, Pro cho tới Elite!",
+      "image": "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=800&auto=format&fit=crop&q=80",
+      "categoryId": "nc-1",
+      "categoryName": "Đánh giá giày bóng đá",
+      "author": "Hoàng Phúc BTV",
+      "viewCount": 3120,
+      "createdAt": "2026-08-04T01:00:00.000Z",
+      "updatedAt": "2026-08-04T02:22:00.000Z"
+    }
+  ],
+  "newsCategories": [
+    {
+      "id": "nc-1",
+      "name": "Đánh giá giày bóng đá",
+      "slug": "danh-gia-giay"
+    },
+    {
+      "id": "nc-2",
+      "name": "Kinh nghiệm chọn giày",
+      "slug": "kinh-nghiem-chon-giay"
+    },
+    {
+      "id": "nc-3",
+      "name": "Tin tức đồ tập & phụ kiện",
+      "slug": "tin-tuc-phu-kien"
+    }
+  ],
+  "banners": [
+    {
+      "id": "bn-1",
+      "title": "NIKE MERCURIAL VAPOR 16",
+      "subtitle": "KỶ NGUYÊN TỐC ĐỘ MỚI CÙNG AIR ZOOM",
+      "image": "https://images.unsplash.com/photo-1511886929837-354d827aae26?w=1600&auto=format&fit=crop&q=80",
+      "link": "/shop?brand=nike",
+      "buttonText": "Khám Phá Ngay",
+      "isActive": true,
+      "sortOrder": 1
+    },
+    {
+      "id": "bn-2",
+      "title": "ADIDAS F50 ELITE 2026",
+      "subtitle": "BỨT PHÁ BĂNG CẮT SÂN CỎ NHÂN TẠO",
+      "image": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=1600&auto=format&fit=crop&q=80",
+      "link": "/shop?brand=adidas",
+      "buttonText": "Xem Bộ Sưu Tập",
+      "isActive": true,
+      "sortOrder": 2
+    },
+    {
+      "id": "bn-3",
+      "title": "FLASH SALE MÙA GIẢI MỚI",
+      "subtitle": "GIẢM GIÁ ĐẾN 40% TOÀN BỘ GIÀY ĐINHI TF & FG",
+      "image": "https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?w=1600&auto=format&fit=crop&q=80",
+      "link": "/shop?sale=true",
+      "buttonText": "Săn Deal Ngay",
+      "isActive": true,
+      "sortOrder": 3
+    }
+  ],
+  "cart": [
+    {
+      "id": "cart-usr-superadmin",
+      "userId": "usr-superadmin",
+      "createdAt": "2026-07-28T08:54:33.963Z"
+    },
+    {
+      "id": "cart-usr-1785229627353",
+      "userId": "usr-1785229627353",
+      "createdAt": "2026-07-28T09:07:07.572Z"
+    },
+    {
+      "id": "cart-usr-customer",
+      "userId": "usr-customer",
+      "createdAt": "2026-07-30T03:30:33.698Z"
+    },
+    {
+      "id": "cart-usr-1795327917470",
+      "userId": "usr-1795327917470",
+      "createdAt": "2026-11-22T06:11:57.618Z"
+    },
+    {
+      "id": "cart-usr-1796113329433",
+      "userId": "usr-1796113329433",
+      "createdAt": "2026-12-01T08:22:11.499Z"
+    }
+  ],
+  "cartItems": [
+    {
+      "id": "ci-1785230009346",
+      "cartId": "cart-usr-1785229627353",
+      "productId": "prod-6",
+      "size": "42",
+      "color": "Trắng Bạch Kim",
+      "quantity": 1,
+      "createdAt": "2026-07-28T09:13:29.346Z"
+    },
+    {
+      "id": "ci-1785832054179",
+      "cartId": "cart-usr-customer",
+      "productId": "prod-1",
+      "size": "40",
+      "color": "Default",
+      "quantity": 1,
+      "createdAt": "2026-08-04T08:27:34.179Z"
+    }
+  ],
+  "settings": {
+    "id": "1",
+    "siteName": "HOÀNG PHÚC STORE - GIÀY BÓNG ĐÁ CHÍNH HÃNG",
+    "logo": "/assets/logo.png",
+    "favicon": "/favicon.ico",
+    "theme": "dark",
+    "currency": "VND",
+    "email": "hotro@hoangphucstore.vn",
+    "phone": "0901 234 567",
+    "address": "350 Lê Văn Sỹ, Phường 14, Quận 3, TP. Hồ Chí Minh",
+    "facebookUrl": "https://facebook.com",
+    "youtubeUrl": "https://youtube.com",
+    "instagramUrl": "https://instagram.com",
+    "showNewProducts": true,
+    "showBestSellers": true,
+    "showSaleProducts": true,
+    "showNews": true,
+    "updatedAt": "2026-07-28T08:38:03.740Z"
+  },
+  "contacts": [],
+  "notifications": [],
+  "activityLogs": [],
+  "addresses": [],
+  "shippingMethods": [
+    {
+      "id": "ship-1",
+      "name": "Giao Hàng Tiêu Chuẩn",
+      "description": "Giao tận nơi toàn quốc",
+      "price": 30000,
+      "estimatedDays": "2 - 4 ngày",
+      "isActive": true
+    },
+    {
+      "id": "ship-2",
+      "name": "Giao Hàng Hỏa Tốc (Nội Thành)",
+      "description": "Giao nhanh nhận trong ngày",
+      "price": 60000,
+      "estimatedDays": "2 - 4 giờ",
+      "isActive": true
+    }
+  ]
+}

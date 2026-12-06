@@ -1,3 +1,4 @@
+import { useSizeStock } from '../../hooks/useSizeStock';
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Star, Heart, ShoppingBag, Zap, Truck, ShieldCheck, RefreshCw, CheckCircle, Send, Share2, ChevronLeft, ChevronRight, Minus, Plus, ArrowLeft } from 'lucide-react';
@@ -21,9 +22,9 @@ export const ProductDetailPage: React.FC = () => {
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
 
-  const handleBuyNow = () => {
+  const handleBuyNow = async () => {
     if (product) {
-      addToCart(product, selectedSize, 'Tiêu chuẩn', quantity);
+      if (!await addToCart({ ...product, stock: maxStock }, selectedSize, 'Tiêu chuẩn', quantity, false)) return;
       navigate('/checkout');
     }
   };
@@ -32,8 +33,10 @@ export const ProductDetailPage: React.FC = () => {
   const [reviews, setReviews] = useState<Review[]>([]);
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
   const [selectedImage, setSelectedImage] = useState('');
-  const [selectedSize, setSelectedSize] = useState('41');
-  const [quantity, setQuantity] = useState(1);
+  const [selectedSize, setSelectedSize] = useState('40');
+  const [requestedQty, setQuantity] = useState(1);
+  const { limit: maxStock, label: stockLabel } = useSizeStock(product?.id, selectedSize);
+  const quantity = Math.min(requestedQty, maxStock);
   const [loading, setLoading] = useState(true);
   const [isSizeGuideOpen, setIsSizeGuideOpen] = useState(false);
 
@@ -258,7 +261,7 @@ export const ProductDetailPage: React.FC = () => {
                 ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20'
                 : 'text-emerald-800 bg-emerald-100 border-emerald-300'
             }`}>
-              CÒN HÀNG SẴN SÀNG GIAO
+              {maxStock > 0 ? 'CÒN HÀNG SẴN SÀNG GIAO' : 'CHƯA THỂ ĐẶT SIZE NÀY'}
             </span>
           </div>
 
@@ -278,7 +281,7 @@ export const ProductDetailPage: React.FC = () => {
               {availableSizes.map(sz => (
                 <button
                   key={sz}
-                  onClick={() => setSelectedSize(sz)}
+                  onClick={() => { setSelectedSize(sz); setQuantity(1); }}
                   className={`py-3 rounded-xl font-bold text-xs border transition-all ${
                     selectedSize === sz
                       ? 'bg-emerald-500 border-emerald-400 text-slate-950 shadow-md scale-105'
@@ -293,7 +296,7 @@ export const ProductDetailPage: React.FC = () => {
 
           {/* Quantity Selector */}
           {(() => {
-            const maxStock = product.stock !== undefined ? product.stock : 20;
+            
             return (
               <div>
                 <label className={`block text-xs font-bold uppercase mb-2 ${
@@ -308,7 +311,7 @@ export const ProductDetailPage: React.FC = () => {
                     <button
                       type="button"
                       disabled={quantity <= 1}
-                      onClick={() => setQuantity(prev => Math.max(1, prev - 1))}
+                      onClick={() => setQuantity(Math.max(1, quantity - 1))}
                       className={`w-9 h-9 rounded-xl flex items-center justify-center font-bold text-base transition-colors ${
                         quantity <= 1
                           ? 'opacity-40 cursor-not-allowed text-slate-500'
@@ -321,6 +324,7 @@ export const ProductDetailPage: React.FC = () => {
                     <input
                       type="number"
                       min="1"
+                      disabled={maxStock === 0}
                       max={maxStock}
                       value={quantity}
                       onChange={e => {
@@ -358,10 +362,10 @@ export const ProductDetailPage: React.FC = () => {
                       ? 'text-amber-500 font-bold'
                       : isDark ? 'text-slate-400' : 'text-slate-600'
                   }`}>
-                    (Còn <strong className="text-emerald-500">{maxStock}</strong> sản phẩm trong kho)
+                    {stockLabel}
                   </span>
                 </div>
-                {quantity >= maxStock && (
+                {maxStock > 0 && quantity >= maxStock && (
                   <p className="text-[11px] text-amber-500 font-medium mt-1">
                     ⚠️ Đã đạt giới hạn số lượng còn lại trong kho ({maxStock} đôi).
                   </p>
@@ -373,7 +377,8 @@ export const ProductDetailPage: React.FC = () => {
           {/* Add to Cart & Buy Now Buttons */}
           <div className="flex flex-col sm:flex-row gap-3 pt-2">
             <button
-              onClick={() => addToCart(product, selectedSize, 'Tiêu chuẩn', quantity)}
+              disabled={!quantity}
+              onClick={() => addToCart({ ...product, stock: maxStock }, selectedSize, 'Tiêu chuẩn', quantity)}
               className={`flex-1 py-3.5 px-4 font-bold text-xs uppercase tracking-wider rounded-2xl border transition-all flex items-center justify-center gap-2 active:scale-95 ${
                 isDark
                   ? 'bg-slate-900 border-emerald-500/50 text-emerald-400 hover:bg-emerald-500/10'
@@ -385,6 +390,7 @@ export const ProductDetailPage: React.FC = () => {
             </button>
 
             <button
+              disabled={!quantity}
               onClick={handleBuyNow}
               className="flex-1 py-3.5 px-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs uppercase tracking-wider rounded-2xl transition-all shadow-xl shadow-emerald-500/25 flex items-center justify-center gap-2 active:scale-95"
             >

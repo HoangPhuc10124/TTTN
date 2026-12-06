@@ -1,3 +1,4 @@
+import { useSizeStock } from '../../hooks/useSizeStock';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { X, Star, ShoppingBag, Zap, Heart, ShieldCheck, Truck, Minus, Plus } from 'lucide-react';
@@ -23,7 +24,9 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, isOpen,
 
   const [selectedImage, setSelectedImage] = useState<string>('');
   const [selectedSize, setSelectedSize] = useState('40');
-  const [quantity, setQuantity] = useState(1);
+  const [requestedQty, setQuantity] = useState(1);
+  const { limit: maxStock, label: stockLabel } = useSizeStock(isOpen ? product?.id : undefined, selectedSize);
+  const quantity = Math.min(requestedQty, maxStock);
   const [isSizeGuideOpen, setIsSizeGuideOpen] = useState(false);
 
   React.useEffect(() => {
@@ -40,12 +43,12 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, isOpen,
   const gallery = product.images && product.images.length > 0 ? product.images : [product.primaryImage];
 
   const handleAddToCart = () => {
-    addToCart(product, selectedSize, 'Tiêu chuẩn', quantity);
+    addToCart({ ...product, stock: maxStock }, selectedSize, 'Tiêu chuẩn', quantity);
     onClose();
   };
 
-  const handleBuyNow = () => {
-    addToCart(product, selectedSize, 'Tiêu chuẩn', quantity);
+  const handleBuyNow = async () => {
+    if (!await addToCart({ ...product, stock: maxStock }, selectedSize, 'Tiêu chuẩn', quantity, false)) return;
     onClose();
     navigate('/checkout');
   };
@@ -146,7 +149,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, isOpen,
                 {availableSizes.map((size) => (
                   <button
                     key={size}
-                    onClick={() => setSelectedSize(size)}
+                    onClick={() => { setSelectedSize(size); setQuantity(1); }}
                     className={`py-2 rounded-xl text-xs font-bold border transition-all ${
                       selectedSize === size
                         ? 'bg-emerald-500 border-emerald-400 text-slate-950 shadow-md'
@@ -161,7 +164,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, isOpen,
 
             {/* Quantity Selector */}
             {(() => {
-              const maxStock = product.stock !== undefined ? product.stock : 20;
+              
               return (
                 <div>
                   <label className={`block text-xs font-bold uppercase mb-1.5 ${
@@ -176,7 +179,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, isOpen,
                       <button
                         type="button"
                         disabled={quantity <= 1}
-                        onClick={() => setQuantity(prev => Math.max(1, prev - 1))}
+                        onClick={() => setQuantity(Math.max(1, quantity - 1))}
                         className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm transition-colors ${
                           quantity <= 1
                             ? 'opacity-40 cursor-not-allowed text-slate-500'
@@ -188,7 +191,8 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, isOpen,
                       <input
                         type="number"
                         min="1"
-                        max={maxStock}
+                        disabled={maxStock === 0}
+                      max={maxStock}
                         value={quantity}
                         onChange={e => {
                           const val = parseInt(e.target.value, 10);
@@ -224,7 +228,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, isOpen,
                         ? 'text-amber-500 font-bold'
                         : isDark ? 'text-slate-400' : 'text-slate-500'
                     }`}>
-                      (Còn <strong className="text-emerald-500">{maxStock}</strong> đôi)
+                      {stockLabel}
                     </span>
                   </div>
                 </div>
@@ -234,6 +238,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, isOpen,
             {/* Actions */}
             <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
               <button
+                disabled={!quantity}
                 onClick={handleAddToCart}
                 className={`flex-1 py-3 px-3 font-bold text-xs uppercase tracking-wider rounded-xl border transition-all flex items-center justify-center gap-1.5 active:scale-95 ${
                   isDark
@@ -246,7 +251,8 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, isOpen,
               </button>
 
               <button
-                onClick={handleBuyNow}
+                disabled={!quantity}
+              onClick={handleBuyNow}
                 className="flex-1 py-3 px-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-1.5 active:scale-95"
               >
                 <Zap size={16} className="fill-slate-950" />

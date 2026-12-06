@@ -17,8 +17,9 @@ export const CheckoutPage: React.FC = () => {
 
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { items, subtotal, appliedCoupon, clearCart } = useCart();
+  const { items, subtotal, appliedCoupon, clearCart, stockReady, stockError, refreshCart } = useCart();
 
+  React.useEffect(() => { refreshCart(); }, [refreshCart]);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
 
   const [shippingInfo, setShippingInfo] = useState({
@@ -55,7 +56,7 @@ export const CheckoutPage: React.FC = () => {
 
   const handleSubmitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (items.length === 0) return;
+    if (!stockReady || items.length === 0) return;
     setLoading(true);
 
     try {
@@ -214,6 +215,7 @@ export const CheckoutPage: React.FC = () => {
         </h1>
       </div>
 
+{stockError && <p role="alert" className="p-3 text-sm text-amber-600">{stockError} <button type="button" className="underline" onClick={refreshCart}>Thử lại</button></p>}
       <form onSubmit={handleSubmitOrder} className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Shipping Form */}
         <div className={`lg:col-span-2 space-y-6 p-6 sm:p-8 rounded-3xl border transition-all ${
@@ -413,7 +415,7 @@ export const CheckoutPage: React.FC = () => {
 
           <button
             type="submit"
-            disabled={loading || items.length === 0}
+            disabled={!stockReady || loading || items.length === 0}
             className="w-full py-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs uppercase tracking-wider rounded-2xl transition-all shadow-xl shadow-emerald-500/20 active:scale-98 disabled:opacity-50"
           >
             {loading ? 'Đang Xử Lý Đơn Hàng...' : 'Xác Nhận Đặt Hàng Ngay'}

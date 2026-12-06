@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { X, Mail, Lock, User, Phone, ShieldCheck, ArrowLeft, CheckCircle2, Smartphone, History, Trash2 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 
 interface AuthModalProps {
@@ -17,6 +18,7 @@ interface SavedAccount {
 }
 
 export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
+  const navigate = useNavigate();
   const { login, register, socialLogin } = useAuth();
   const [isRegisterMode, setIsRegisterMode] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -103,8 +105,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
         await register(formData);
         saveToRecentAccounts({ email: formData.email, name: formData.name });
       } else {
-        await login({ email: formData.email, password: formData.password });
-        saveToRecentAccounts({ email: formData.email, name: formData.email.split('@')[0] });
+        const account = await login({ email: formData.email, password: formData.password });
+        saveToRecentAccounts({ email: formData.email, name: account.name });
+        if (['ADMIN', 'SUPERADMIN', 'EDITOR'].includes(account.role)) {
+          handleClose();
+          navigate('/admin', { replace: true });
+          return;
+        }
       }
       handleClose();
     } catch (err: any) {

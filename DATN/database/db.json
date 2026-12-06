@@ -38,6 +38,32 @@
       "isVerified": true,
       "createdAt": "2026-07-28T09:07:07.353Z",
       "updatedAt": "2026-07-28T09:07:07.353Z"
+    },
+    {
+      "id": "usr-1795327917470",
+      "name": "Khách thử nghiệm",
+      "email": "khachtest01@example.com",
+      "password": "$2b$10$Q5Ls1nJZBolCj93y/gu12uZDFgLmudf3c.3qaHy7ddMnessY26rAO",
+      "phone": "0327075390",
+      "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&auto=format&fit=crop&q=80",
+      "roleId": "role-customer",
+      "role": "CUSTOMER",
+      "isVerified": true,
+      "createdAt": "2026-11-22T06:11:57.470Z",
+      "updatedAt": "2026-12-01T06:52:18.518Z"
+    },
+    {
+      "id": "usr-1796113329433",
+      "name": "Khách kiểm thử CĐ2",
+      "email": "cd2.test01@example.com",
+      "password": "$2b$10$mwghIj92tdlmCC3t76g2G.wBVmxcm0F0e.9RuB2oLEqV6rJR5BiHa",
+      "phone": "0327075399",
+      "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&auto=format&fit=crop&q=80",
+      "roleId": "role-customer",
+      "role": "CUSTOMER",
+      "isVerified": true,
+      "createdAt": "2026-12-01T08:22:09.445Z",
+      "updatedAt": "2026-12-01T08:22:09.456Z"
     }
   ],
   "roles": [
@@ -128,6 +154,16 @@
       "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTArjLmjdxCIVQx1FMVlbLLMEs5obKgR1-FCbXz_UpMMBtaXSJDoKeciMLOK2b",
       "isActive": true,
       "updatedAt": "2026-07-30T03:18:16.893Z"
+    },
+    {
+      "id": "cat-1796108832548",
+      "name": "\tTrẻ em (Kids)",
+      "slug": "tre-em-kids",
+      "description": "\tGiày bóng đá dành cho trẻ em.",
+      "image": "/uploads/image-1796108771403-188992958.jpg",
+      "isActive": true,
+      "createdAt": "2026-12-01T07:07:12.548Z",
+      "updatedAt": "2026-12-01T07:07:12.548Z"
     }
   ],
   "brands": [
@@ -392,6 +428,26 @@
       "reviewCount": 8,
       "createdAt": "2026-08-04T08:55:52.998Z",
       "updatedAt": "2026-08-04T01:58:00.000Z"
+    },
+    {
+      "id": "prod-1796109384906",
+      "name": "\tGiày bóng đá trẻ em – Mẫu thử TC18",
+      "slug": "giy-bng-tr-em-mu-th-tc18-1796109384903",
+      "sku": "FB-339613",
+      "categoryId": "cat-1796108832548",
+      "brandId": "b-nike",
+      "price": 750000,
+      "salePrice": null,
+      "isNew": true,
+      "isSale": false,
+      "isBest": false,
+      "primaryImage": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&auto=format&fit=crop&q=80",
+      "description": "\tMẫu giày dùng để kiểm thử chức năng thêm sản phẩm vào danh mục Trẻ em.",
+      "specifications": "Đế đinh: TF / FG\nChất liệu: Da tổng hợp / Flyknit\nForm chân: Bè & Thon",
+      "rating": 5,
+      "reviewCount": 0,
+      "createdAt": "2026-12-01T07:16:24.906Z",
+      "updatedAt": "2026-12-01T07:16:46.200Z"
     }
   ],
   "productImages": [
@@ -576,6 +632,13 @@
       "url": "https://thumblr.uniid.it/product/245677/4126a0c42f98.jpg?width=3840&format=webp&q=75",
       "isPrimary": false,
       "sortOrder": 2
+    },
+    {
+      "id": "img-1796109406200-0",
+      "productId": "prod-1796109384906",
+      "url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&auto=format&fit=crop&q=80",
+      "isPrimary": true,
+      "sortOrder": 0
     }
   ],
   "productVariants": [],
@@ -732,6 +795,44 @@
       "notes": "",
       "createdAt": "2026-08-04T08:14:52.203Z",
       "updatedAt": "2026-08-04T08:41:22.223Z"
+    },
+    {
+      "id": "ord-1795328260571",
+      "orderNumber": "FBS-20261122-9302",
+      "userId": "usr-1795327917470",
+      "customerName": "Khách thử nghiệm",
+      "customerEmail": "khachtest01@example.com",
+      "customerPhone": "0327075390",
+      "shippingAddress": "1050 quang trung, Quận 3, TP. Hồ Chí Minh",
+      "status": "DELIVERED",
+      "paymentStatus": "PAID",
+      "paymentMethod": "COD",
+      "subtotal": 13120000,
+      "discountAmount": 0,
+      "shippingFee": 0,
+      "totalAmount": 13120000,
+      "notes": "",
+      "createdAt": "2026-11-22T06:17:40.571Z",
+      "updatedAt": "2026-11-22T06:29:05.458Z"
+    },
+    {
+      "id": "ord-1795421896342",
+      "orderNumber": "FBS-20261123-1618",
+      "userId": "usr-1795327917470",
+      "customerName": "Khách thử nghiệm",
+      "customerEmail": "khachtest01@example.com",
+      "customerPhone": "0327075390",
+      "shippingAddress": "1050 quang trung, Quận 3, TP. Hồ Chí Minh",
+      "status": "DELIVERED",
+      "paymentStatus": "PAID",
+      "paymentMethod": "COD",
+      "subtotal": 2890000,
+      "discountAmount": 0,
+      "shippingFee": 0,
+      "totalAmount": 2890000,
+      "notes": "",
+      "createdAt": "2026-11-23T08:18:16.343Z",
+      "updatedAt": "2026-11-23T08:18:43.793Z"
     }
   ],
   "orderItems": [
@@ -810,6 +911,71 @@
       "quantity": 1,
       "total": 4490000,
       "createdAt": "2026-08-04T08:14:52.203Z"
+    },
+    {
+      "id": "item-ord-1795328260571-0",
+      "orderId": "ord-1795328260571",
+      "productId": "prod-1",
+      "productName": "Nike Mercurial Vapor 16 Pro TF - Blueprint Pack",
+      "productImage": "https://venifootball.com/cdn/shop/files/ChuteiraInfantilSocietyNikeMercurialVapor16ProTFBlueprintPack_1.png?v=1757066266",
+      "size": "40",
+      "color": "Tiêu chuẩn",
+      "price": 2890000,
+      "quantity": 1,
+      "total": 2890000,
+      "createdAt": "2026-11-22T06:17:40.571Z"
+    },
+    {
+      "id": "item-ord-1795328260571-1",
+      "orderId": "ord-1795328260571",
+      "productId": "prod-4",
+      "productName": "Mizuno Morelia Neo IV Pro AS - White / Platinum",
+      "productImage": "https://i.ebayimg.com/images/g/QqwAAeSwvAFqRpph/s-l1600.webp",
+      "size": "40",
+      "color": "Tiêu chuẩn",
+      "price": 2850000,
+      "quantity": 1,
+      "total": 2850000,
+      "createdAt": "2026-11-22T06:17:40.571Z"
+    },
+    {
+      "id": "item-ord-1795328260571-2",
+      "orderId": "ord-1795328260571",
+      "productId": "prod-1",
+      "productName": "Nike Mercurial Vapor 16 Pro TF - Blueprint Pack",
+      "productImage": "https://venifootball.com/cdn/shop/files/ChuteiraInfantilSocietyNikeMercurialVapor16ProTFBlueprintPack_1.png?v=1757066266",
+      "size": "40",
+      "color": "Default",
+      "price": 2890000,
+      "quantity": 1,
+      "total": 2890000,
+      "createdAt": "2026-11-22T06:17:40.571Z"
+    },
+    {
+      "id": "item-ord-1795328260571-3",
+      "orderId": "ord-1795328260571",
+      "productId": "prod-3",
+      "productName": "Puma Future 7 Ultimate FG/AG - Formula Pack",
+      "productImage": "https://productimages.footy.com/6695d4de2533a3d58e280263/0/3840.webp?q=75",
+      "size": "40",
+      "color": "Default",
+      "price": 4490000,
+      "quantity": 1,
+      "total": 4490000,
+      "createdAt": "2026-11-22T06:17:40.571Z"
+    },
+    {
+      "id": "item-ord-1795421896342-0",
+      "orderId": "ord-1795421896342",
+      "productId": "prod-1",
+      "productName": "Nike Mercurial Vapor 16 Pro TF - Blueprint Pack",
+      "productImage": "https://venifootball.com/cdn/shop/files/ChuteiraInfantilSocietyNikeMercurialVapor16ProTFBlueprintPack_1.png?v=1757066266",
+      "size": "40",
+      "color": "Tiêu chuẩn",
+      "price": 2890000,
+      "quantity": 1,
+      "total": 2890000,
+      "createdAt": "2026-11-23T08:18:16.343Z"
     }
   ],
   "payments": [],
@@ -854,7 +1020,14 @@
       "createdAt": "2026-08-04T08:50:53.890Z"
     }
   ],
-  "wishlists": [],
+  "wishlists": [
+    {
+      "id": "w-1796575014633",
+      "userId": "usr-1795327917470",
+      "productId": "prod-1",
+      "createdAt": "2026-12-06T16:36:54.633Z"
+    }
+  ],
   "reviews": [
     {
       "id": "rev-1",
@@ -1015,6 +1188,16 @@
       "id": "cart-usr-customer",
       "userId": "usr-customer",
       "createdAt": "2026-07-30T03:30:33.698Z"
+    },
+    {
+      "id": "cart-usr-1795327917470",
+      "userId": "usr-1795327917470",
+      "createdAt": "2026-11-22T06:11:57.618Z"
+    },
+    {
+      "id": "cart-usr-1796113329433",
+      "userId": "usr-1796113329433",
+      "createdAt": "2026-12-01T08:22:11.499Z"
     }
   ],
   "cartItems": [
